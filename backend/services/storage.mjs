@@ -1,3 +1,4 @@
+import { externalizeGallery } from './galleryMedia.mjs';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { data } from '../config/env.mjs';
@@ -36,6 +37,15 @@ for (const state of [db.draft, db.published]) {
     delete section.url;
   }
 }
+// Migrate old inline images before replacing the original JSON. The backup
+// is created outside the public frontend; the original remains intact on failure.
+if ([db.draft,db.published].some(s=>s.content.gallery.some(p=>p.image.startsWith('data:')))) {
+  const original = await readFile(dbfile);
+  await writeFile(dbfile+'.pre-gallery-migration.bak',original,{mode:0o600,flag:'wx'}).catch(e=>{if(e.code!=='EEXIST')throw e;});
+  for(const state of [db.draft,db.published]) await externalizeGallery(state);
+  await writeFile(dbfile+'.tmp',JSON.stringify(db),{mode:0o600});
+  await rename(dbfile+'.tmp',dbfile);
+}
 let queue = Promise.resolve();
 export const getDraft = () => db.draft;
 export const getPublished = () => db.published;
@@ -47,6 +57,7 @@ export function saveDraft(draft, publish = false) {
     if ((db.draft.textures ?? []).some(old => old.image && (draft.textures ?? []).some(t => t.id === old.id && !t.image))) {
       throw Object.assign(new Error('Substitua a imagem ou exclua a textura personalizada inteira.'), {status:409});
     }
+    await externalizeGallery(draft);
     const next = { draft, published: publish ? structuredClone(draft) : db.published };
     await writeFile(dbfile + '.tmp', JSON.stringify(next), { mode: 0o600 });
     await rename(dbfile + '.tmp', dbfile);

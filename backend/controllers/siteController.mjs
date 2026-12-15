@@ -1,3 +1,4 @@
+import {storeGalleryImage} from '../services/galleryMedia.mjs';
 import { getPublished, getDraft, saveDraft, discardDraft } from '../services/storage.mjs';
 import { valid } from '../utils/validation.mjs';
 import { json, body } from '../utils/http.mjs';
@@ -22,3 +23,5 @@ export const publishSite = (req,res) => update(req,res,true);
 export async function discardSite(req,res) {
   json(res,200,await discardDraft());
 }
+
+export async function uploadGallery(req,res){const payload=await body(req,1_500_000);json(res,201,{image:await storeGalleryImage(payload?.image)});}

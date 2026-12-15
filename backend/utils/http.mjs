@@ -3,12 +3,17 @@ export function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-export async function body(req) {
+export async function body(req, limit=40_000_000) {
+  const length = req.headers['content-length'];
+  if (length !== undefined && Number(length) > limit) {
+    req.resume();
+    throw Object.assign(new Error('Arquivo ou conteúdo muito grande.'), {status:413});
+  }
   let total = 0;
   const parts = [];
   for await (const part of req) {
     total += part.length;
-    if (total > 40_000_000) throw Object.assign(new Error('Arquivo ou conteúdo muito grande.'), {status:413});
+    if (total > limit) throw Object.assign(new Error('Arquivo ou conteúdo muito grande.'), {status:413});
     parts.push(part);
   }
   try { return JSON.parse(Buffer.concat(parts)); }

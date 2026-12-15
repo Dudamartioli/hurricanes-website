@@ -161,15 +161,16 @@ Testes HTTP locais para autenticação, proteção de rotas e gerenciamento do c
 - Fotos sem ano permanecem disponíveis em Todos os anos e podem ser classificadas posteriormente.
 - O site público exibe apenas os anos com fotos publicadas; o painel mantém os quatro anos disponíveis.
 - Zoom de 100% a 300%, posição horizontal e vertical de 0% a 100% e prévia em proporção 4:3.
-- A imagem original é preservada; substituir o arquivo restaura o enquadramento padrão.
-- Limite de 32 fotos, com até 500 KB cada.
+- Ajustar o enquadramento não modifica o arquivo armazenado; substituir a foto restaura o enquadramento padrão.
+- Sem limite fixo de 32 fotos. Novos uploads de até 20 MB são reduzidos para até 1600 px no lado maior e comprimidos para aproximadamente 500 KB ou menos antes do envio. O original de alta resolução não é armazenado para novos uploads.
+- Arquivos de fotos separados do JSON, carregamento sob demanda, 24 fotos por lote no site e 20 linhas por página na tabela administrativa.
 
 </details>
 
 <details>
 <summary><strong>🤝 Patrocinadores e redes sociais</strong></summary>
 
-- Cadastro de até 12 patrocinadores, com nome e logotipo PNG, JPG ou WebP de até 150 KB.
+- Cadastro de até 12 patrocinadores, com logotipo PNG, JPG ou WebP de até 150 KB, sem nome obrigatório.
 - Personalização do título, convite, textos, ordem dos patrocinadores e contato HTTPS pelo WhatsApp.
 - Instagram, WhatsApp e YouTube podem ser exibidos ou ocultados individualmente no rodapé.
 - O Instagram também alimenta o botão do topo; o WhatsApp dos patrocinadores é independente.
@@ -309,7 +310,20 @@ hurricanes/
 
 A versão atual utiliza o arquivo `data/site.json`, criado automaticamente durante a execução. Não é necessário instalar PostgreSQL ou executar scripts SQL.
 
-O armazenamento em JSON simplifica a execução local, mas exige um diretório gravável e backups periódicos para preservar os conteúdos e configurações. O limite geral por requisição é de 40 MB.
+O JSON guarda os metadados da galeria (legenda, ano, categoria, enquadramento e referência ao arquivo). Os arquivos ficam em `data/gallery/`, com nomes derivados do SHA-256 para evitar duplicação de arquivos iguais. As imagens de identidade, texturas, compartilhamento e logos de patrocinadores ainda usam o armazenamento anterior no JSON.
+
+Na primeira inicialização da versão nova, as fotos antigas embutidas no JSON são copiadas para arquivos separados, sem nova compressão. É criada uma cópia de segurança `site.json.pre-gallery-migration.bak` antes de substituir o JSON de forma atômica. A migração é executada novamente se necessário. Fotos exclusivas do rascunho não são servidas a visitantes anônimos. O limite geral por requisição é de 40 MB para configurações e metadados; cada upload da galeria tem limite de 1 MB de dados de imagem no servidor. A quantidade de fotos é limitada na prática pelo espaço e desempenho disponíveis. Arquivos que deixaram de ser referenciados permanecem no disco para evitar perda acidental; limpeza e retenção serão definidas antes do lançamento.
+
+### Backup e restauração
+
+1. Pare o servidor (`Ctrl+C`) para ter uma cópia consistente.
+2. Na pasta do projeto, execute `npm run backup`. Para guardar em outro disco ou pasta, execute `npm run backup -- "D:/Backups/Hurricanes"` (ajuste o caminho).
+3. Guarde a pasta de backup em local privado, de preferência em outro dispositivo/serviço seguro. Ela inclui conteúdo publicado e rascunhos, inclusive fotos e possíveis contatos pessoais. Não a envie ao GitHub.
+4. Para restaurar, pare o servidor, renomeie a pasta de dados atual para preservá-la e copie a pasta `data` do backup para o caminho configurado em `DATA_DIR` (ou `data/` no projeto). Inicie o servidor e confira o site e o rascunho. Não restaure apenas o JSON sem a pasta `gallery/`.
+
+### Infraestrutura para produção (ainda não publicada)
+
+Use uma única instância Node.js com disco persistente e backups externos. Configure `NODE_ENV=production`, `PUBLIC_ORIGIN=https://<dominio>`, `DATA_DIR` apontando para o volume persistente, `PORT`, `ADMIN_EMAIL` e `ADMIN_PASSWORD` como variáveis de ambiente da hospedagem. Execute `npm run start:production`. Nunca use um diretório temporário de um serviço serverless para os dados. Migre a pasta de dados completa antes de iniciar e confira a persistência após reiniciar. Não versione `.env`, `data/` ou `backups/`; se já tiverem sido enviados, retire-os do rastreamento e troque as credenciais. O plano de hospedagem e suas cotas ainda precisam ser verificados.
 
 ## 🚀 Como executar localmente
 
@@ -368,7 +382,14 @@ Os testes HTTP utilizam armazenamento temporário e verificam proteção de rota
 
 A aplicação utiliza cookies de sessão `HttpOnly`, política `SameSite`, atributo `Secure` em produção, verificação de senha com `scrypt`, limitação de tentativas de login e proteção das rotas administrativas.
 
-As credenciais são configuradas por variáveis de ambiente. Sessões e limites de login são mantidos em memória, portanto reinícios encerram sessões e a implantação atual deve utilizar uma única instância.
+As credenciais são configuradas por variáveis de ambiente. O servidor recusa a senha de exemplo, senhas com menos de 12 caracteres e configurações de produção sem origem HTTPS ou diretório de dados explícito. Utilize uma senha única e longa, e troque a senha caso o arquivo `.env` tenha sido compartilhado. Nunca versione credenciais nem dados privados.
+
+- A sessão expira após oito horas; o logout invalida o token no servidor.
+- O rascunho exige autenticação tanto na página de prévia quanto na API. Arquivos privados de configuração, backups e código do backend não são servidos como arquivos estáticos.
+- Requisições de escrita devem usar JSON e a origem configurada; sem `PUBLIC_ORIGIN`, apenas origens locais de loopback são aceitas. Para testar em outro dispositivo, configure a origem local explicitamente.
+- O login limita tentativas por endereço remoto a oito em uma janela de 15 minutos, limita verificações simultâneas e utiliza scrypt assíncrono. Sessões e limites de login são mantidos em memória; reinícios encerram sessões e a implantação atual deve utilizar uma única instância.
+- A aplicação não confia em cabeçalhos de IP encaminhados por clientes. Atrás de um proxy, os visitantes podem compartilhar o mesmo endereço remoto; configure limitação de tráfego no provedor e revise essa integração antes do lançamento.
+- Os testes incluem cookies de produção, bloqueio de acesso anônimo, validação de origem e logout. HTTPS real, volume persistente, controles do proxy e backups externos devem ser verificados na hospedagem. Esta revisão não substitui uma auditoria de segurança independente.
 
 ## 🌍 Hospedagem e publicação
 

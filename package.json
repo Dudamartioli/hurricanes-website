@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file=.env backend/server.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "backup": "node --env-file=.env scripts/backup.mjs",
+    "start:production": "node backend/server.mjs"
   },
   "engines": {
     "node": ">=20"

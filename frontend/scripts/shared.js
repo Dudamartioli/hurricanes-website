@@ -35,7 +35,7 @@ export function applyPhotoFraming(image,photo){
 // Same photo component and crop in the public gallery and admin editor.
 export function galleryPhotoFrame(photo){
   const frame=el('div','gallery-photo-frame'),image=el('img');
-  image.src=photo.image;image.alt=photo.caption||'Foto da turma';image.loading='lazy';
+  image.src=photo.image;image.alt=photo.caption||'Foto da turma';image.loading='lazy';image.decoding='async';
   applyPhotoFraming(image,photo);frame.append(image);return frame;
 }
 export function galleryPhotoWidth(viewport,count){
@@ -48,20 +48,24 @@ function photoGallery(photos){
   const g=el('section','photo-gallery');g.append(el('h2','','Nossas memórias'),el('p','gallery-description','Reviva a gincana e outros momentos especiais da nossa turma, de todos os anos.'));
   const filters=el('div','gallery-filters'),years=el('div','gallery-filter-row'),days=el('div','gallery-filter-row');
   const grid=el('div','photo-grid'),count=el('p','gallery-count');count.setAttribute('aria-live','polite');
-  let year='',day='';
+  let year='',day='',limit=24;
+  const more=el('button','gallery-filter-button gallery-load-more','Carregar mais fotos');more.type='button';more.onclick=()=>{limit+=24;renderPhotos();};
   function filterGroup(host,label,options,selected,onSelect){
     host.replaceChildren(el('span','gallery-filter-label',label));const buttons=el('div','gallery-filter-buttons');buttons.setAttribute('role','group');buttons.setAttribute('aria-label',label);
-    for(const [value,name] of options){const b=el('button','gallery-filter-button',name);b.type='button';b.setAttribute('aria-pressed',String(value===selected));b.onclick=()=>{onSelect(value);render();[...host.querySelectorAll('button')].find(x=>x.textContent===name)?.focus()};buttons.append(b)}host.append(buttons);
+    for(const [value,name] of options){const b=el('button','gallery-filter-button',name);b.type='button';b.setAttribute('aria-pressed',String(value===selected));b.onclick=()=>{onSelect(value);limit=24;render();[...host.querySelectorAll('button')].find(x=>x.textContent===name)?.focus()};buttons.append(b)}host.append(buttons);
   }
   function render(){
     const availableYears=availableGalleryYears(photos);years.hidden=!availableYears.length;
     if(availableYears.length)filterGroup(years,'Ano',[['','Todos os anos'],...availableYears.map(y=>[y,y])],year,v=>year=v);
     filterGroup(days,'Categoria',[['','Todos os momentos'],...galleryDays.map(([key,name],i)=>[key,`${i+1} · ${name}`]),['outros','Outros momentos']],day,v=>day=v);
-    const visible=filterGallery(photos,year,day);grid.replaceChildren();count.textContent=visible.length===1?'1 foto':`${visible.length} fotos`;
-    if(!visible.length){grid.append(el('p','gallery-empty','Ainda não há fotos para esta seleção.'));return}
-    for(const photo of visible){const f=el('figure','photo-card');f.append(galleryPhotoFrame(photo));const info=el('figcaption','photo-info');info.append(el('span','photo-category',`${photo.year||'Ano não definido'} · ${galleryDayName(photo.day)}`));if(photo.caption)info.append(el('span','photo-caption',photo.caption));f.append(info);grid.append(f)}
+    renderPhotos();
   }
-  filters.append(years,days);g.append(filters,count,grid);render();return g;
+  function renderPhotos(){
+    const visible=filterGallery(photos,year,day);grid.replaceChildren();more.hidden=visible.length<=limit;count.textContent=visible.length===1?'1 foto':`${Math.min(limit,visible.length)} de ${visible.length} fotos`;
+    if(!visible.length){grid.append(el('p','gallery-empty','Ainda não há fotos para esta seleção.'));return}
+    for(const photo of visible.slice(0,limit)){const f=el('figure','photo-card');f.append(galleryPhotoFrame(photo));const info=el('figcaption','photo-info');info.append(el('span','photo-category',`${photo.year||'Ano não definido'} · ${galleryDayName(photo.day)}`));if(photo.caption)info.append(el('span','photo-caption',photo.caption));f.append(info);grid.append(f)}
+  }
+  filters.append(years,days);g.append(filters,count,grid,more);render();return g;
 }
 function nextEventCard(event){
  const block=el('section','section next-event');

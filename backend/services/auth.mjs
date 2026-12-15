@@ -1,4 +1,4 @@
-import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { randomBytes, scryptSync, scrypt, timingSafeEqual } from 'node:crypto';
 import { email, password, production } from '../config/env.mjs';
 import { str } from '../utils/validation.mjs';
 
@@ -6,6 +6,9 @@ const salt = randomBytes(32);
 const hash = scryptSync(password, salt, 64);
 const sessions = new Map();
 const attempts = new Map();
+let pending = 0;
+const maxSessions = 32;
+const maxTrackedAddresses = 4096;
 const ttl = 8 * 60 * 60 * 1000;
 
 function cookie(req) {
@@ -21,20 +24,26 @@ export function session(req) {
 function setCookie(res, value, maxAge) {
   res.setHeader('Set-Cookie', `hur_session=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${production ? '; Secure' : ''}`);
 }
-export function login(req, res, credentials) {
+export async function login(req, res, credentials) {
   const ip = req.socket.remoteAddress || 'unknown';
   const now = Date.now();
   let a = attempts.get(ip);
   if (!a || a.until < now) a = {count:0, until:now + 15 * 60 * 1000};
-  if (a.count >= 8) return 429;
+  if (a.count >= 8 || pending >= 2 || (!attempts.has(ip) && attempts.size >= maxTrackedAddresses)) return 429;
   a.count++;
   attempts.set(ip, a);
   const candidate = str(credentials?.password, 512) ? credentials.password : '';
-  const ok = timingSafeEqual(scryptSync(candidate, salt, 64), hash);
-  if (!ok || String(credentials?.email || '').trim().toLowerCase() !== email) return 401;
+  let ok;
+  pending++;
+  try {
+    const derived = await new Promise((resolve,reject)=>scrypt(candidate,salt,64,(err,key)=>err?reject(err):resolve(key)));
+    ok = timingSafeEqual(derived, hash);
+  } finally { pending--; }
+  if (!ok || !str(credentials?.email,254) || credentials.email.trim().toLowerCase() !== email) return 401;
   attempts.delete(ip);
   sessions.delete(cookie(req));
   const token = randomBytes(32).toString('hex');
+  while (sessions.size >= maxSessions) sessions.delete(sessions.keys().next().value);
   sessions.set(token, {until: now + ttl});
   setCookie(res, token, ttl / 1000);
   return 200;
