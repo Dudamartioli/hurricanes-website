@@ -68,3 +68,6 @@ Os visitantes veem apenas os anos com fotos na versão publicada. No painel, os 
 ## Agenda de eventos
 
 No painel administrativo, abra **Agenda de eventos**, selecione uma data e cadastre o evento. Use Alterar/Excluir na tabela para editar. Clique em Cadastrar/Alterar evento antes de salvar o rascunho ou publicar. A agenda pública permite navegar entre janeiro de 2025 e dezembro de 2028 e consultar os eventos por dia ou mês. A agenda é independente do tema visual. Limite atual: 200 eventos. Cadastre apenas locais e informações autorizados para divulgação pública.
+
+### Redes sociais
+Em Identidade visual, configure os links do Instagram, WhatsApp e YouTube e selecione Sim ou Não para cada um no rodapé. O Instagram continua alimentando o botão do topo. O WhatsApp dos patrocinadores é independente. A galeria continua apenas de fotos. Links vazios ficam ocultos; as alterações seguem o fluxo de rascunho e publicação.
