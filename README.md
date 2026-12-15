@@ -2,7 +2,9 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:150507,50:780D20,100:C82035&height=190&section=header&text=HURRICANES&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=Identidade%2C%20hist%C3%B3ria%20e%20conex%C3%A3o&descAlignY=62&descSize=16" alt="Banner Hurricanes" />
 
-**Uma plataforma digital desenvolvida para preservar a história de uma turma.** 🌪️
+**Site institucional e CMS da turma Hurricanes — UTFPR, Campus Campo Mourão.** 🌪️
+
+Da divulgação de campanhas à preservação das memórias de 2025 a 2028.
 
 ![HTML5](https://img.shields.io/badge/HTML5-F8D7DA?style=for-the-badge&logo=html5&logoColor=780D20)
 ![CSS3](https://img.shields.io/badge/CSS3-F8D7DA?style=for-the-badge&logo=css&logoColor=780D20)
@@ -13,6 +15,10 @@
 ![Full Stack](https://img.shields.io/badge/Full%20Stack-150507?style=flat-square&logoColor=white)
 ![CMS Próprio](https://img.shields.io/badge/CMS-Pr%C3%B3prio-C82035?style=flat-square)
 ![Dependências externas](https://img.shields.io/badge/Depend%C3%AAncias%20externas-0-780D20?style=flat-square)
+
+![Testes automatizados](https://img.shields.io/badge/Testes%20automatizados-15%2F15-780D20?style=flat-square)
+![Testes manuais](https://img.shields.io/badge/Testes%20manuais-150%2F150-C82035?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Prepara%C3%A7%C3%A3o%20para%20publica%C3%A7%C3%A3o-150507?style=flat-square)
 
 </div>
 
@@ -28,6 +34,12 @@ Um dos principais objetivos é proporcionar **autonomia administrativa**, permit
 
 O backend utiliza exclusivamente recursos nativos do Node.js, sem Express ou dependências externas.
 
+## 📖 História do projeto
+
+O projeto surgiu da necessidade de substituir a página de links utilizada na bio do Instagram da turma por uma solução própria. Como a identidade visual muda a cada ano, foi desenvolvido um painel administrativo capaz de personalizar o site e preservar o histórico, sem exigir novas alterações no código-fonte.
+
+A aplicação evoluiu para centralizar a apresentação da turma, campanhas, patrocinadores, eventos e memórias em um único endereço. A administração mantém uma identidade permanente em preto e amarelo-manteiga, enquanto a visão pública acompanha o tema escolhido para cada ano.
+
 ## ✨ Funcionalidades
 
 <table>
@@ -39,10 +51,12 @@ O backend utiliza exclusivamente recursos nativos do Node.js, sem Express ou dep
 - Interface responsiva
 - Apresentação da turma
 - Identidades visuais temáticas
-- Agenda interativa de eventos
+- Agenda interativa de eventos e destaque automático do próximo compromisso
+- Lembretes pelo Google Agenda, Outlook ou arquivo `.ics`
 - Galeria histórica de fotografias
 - Divulgação de patrocinadores
-- Links para redes sociais
+- Links para Instagram, WhatsApp e YouTube
+- Prévia de compartilhamento (Open Graph)
 - Conteúdo dinâmico, sem login público
 
 </td>
@@ -54,7 +68,7 @@ O backend utiliza exclusivamente recursos nativos do Node.js, sem Express ou dep
 - Personalização de cores, fontes e logo
 - Biblioteca de texturas decorativas
 - Edição de textos, botões e seções
-- Gerenciamento de eventos e fotografias
+- CRUD de eventos e galeria com filtros, paginação e enquadramento
 - Cadastro de patrocinadores
 - Controle de visibilidade e ordenação
 - Prévia, rascunho, publicação e descarte
@@ -108,7 +122,18 @@ Temas, eventos e registros de diferentes anos organizados sem perder as identida
 </td>
 <td valign="top">
 
-### 🧪 Testes automatizados
+### 🧪 Qualidade e testes
+
+| Validação | Resultado |
+|---|---:|
+| Testes automatizados (Node.js) | 15/15 aprovados |
+| Checklist manual de funcionalidades | 150/150 aprovados |
+| Problemas relatados no checklist manual | 0 |
+| Validação no ambiente de produção | Pendente |
+
+Os resultados automatizados foram confirmados em uma cópia reconstruída com as atualizações do projeto. O resultado manual corresponde ao checklist preenchido pela responsável pelo projeto em 15/12/2026. Esses resultados não substituem os testes na hospedagem definitiva.
+
+### Executar os testes
 
 Testes HTTP locais para autenticação, proteção de rotas e gerenciamento do conteúdo publicado.
 
@@ -189,6 +214,16 @@ Testes HTTP locais para autenticação, proteção de rotas e gerenciamento do c
 
 </details>
 
+<details>
+<summary><strong>🔔 Compartilhamento, próximos eventos e lembretes</strong></summary>
+
+
+Em **Apresentação**, configure a imagem (PNG/JPG/WebP, até 1 MB, ideal 1200 × 630), o título e a descrição de compartilhamento, além da opção de exibir o próximo evento. Campos vazios usam a apresentação, a logo do tema ativo ou a imagem padrão. A página pública fornece metadados Open Graph diretamente no HTML, sem depender de JavaScript; a imagem é servida pelo próprio backend, a partir da versão publicada. Configure `PUBLIC_ORIGIN` com o endereço HTTPS definitivo na hospedagem. Aplicativos podem manter a prévia antiga em cache; não é possível garantir a atualização imediata.
+
+O próximo evento usa a data e o horário de Campo Mourão (`America/Sao_Paulo`) e fica oculto se não houver evento futuro ou se a opção for desativada. O botão **Quero ser lembrado** oferece Google Agenda, Outlook e arquivo `.ics` para outros calendários. Eventos sem horário são de dia inteiro; eventos com horário usam duração inicial de uma hora, ajustável no calendário. O arquivo `.ics` sugere lembrete de um dia antes; o visitante deve confirmar o cadastro e as notificações no calendário escolhido. Não há cadastro de visitantes, envio de notificações pelo site nem sincronização de alterações posteriores. Os links de calendário também aparecem nos eventos da agenda pública.
+
+</details>
+
 ## 🔄 Fluxo de gerenciamento de conteúdo
 
 ```mermaid
@@ -237,7 +272,7 @@ Descomente esta seção depois de conferir os nomes dos arquivos.
 |---|---|
 | Interface | HTML5, CSS3 e JavaScript |
 | Servidor | Node.js 20+ e HTTP nativo |
-| Persistência | JSON local |
+| Persistência | Metadados em JSON e fotos em arquivos separados |
 | Autenticação | Cookies, sessões e Node Crypto (scrypt) |
 | Testes | Testes HTTP automatizados |
 | Versionamento | Git e GitHub |
@@ -256,12 +291,13 @@ flowchart TD
     R --> C[Controllers]
     R -.-> S[Middlewares de segurança]
     C --> T[Services]
-    T --> J[(Persistência JSON)]
+    T --> J[(Metadados JSON)]
+    T --> I[(Arquivos de fotos)]
     T --> L[Sessões em memória]
     classDef red fill:#780D20,stroke:#C82035,color:#FFFFFF;
     classDef light fill:#F8D7DA,stroke:#C82035,color:#150507;
     class H,R,C,T red;
-    class V,A,P,M,S,J,L light;
+    class V,A,P,M,S,J,I,L light;
 ```
 
 ### Estrutura de pastas
@@ -270,8 +306,11 @@ flowchart TD
 <summary><strong>Visualizar organização do projeto</strong></summary>
 
 ```text
-hurricanes/
+hurricanes-website/
 ├── frontend/
+│   ├── index.html
+│   ├── admin.html
+│   ├── assets/
 │   ├── css/
 │   └── scripts/
 ├── backend/
@@ -285,7 +324,10 @@ hurricanes/
 │   └── data/
 │       └── initial.mjs
 ├── data/
-│   └── site.json
+│   ├── site.json
+│   └── gallery/
+├── scripts/
+│   └── backup.mjs
 ├── test/
 ├── .env.example
 └── package.json
@@ -337,7 +379,7 @@ Use uma única instância Node.js com disco persistente e backups externos. Conf
 
 ### 1. Abra a pasta do projeto
 
-Abra `hurricanes` no VS Code e confira a versão do Node.js:
+Abra `hurricanes-website` no VS Code e confira a versão do Node.js:
 
 ```powershell
 node -v
@@ -370,13 +412,24 @@ Não é necessário instalar dependências externas, utilizar Live Server ou con
 
 </details>
 
-## 🧪 Testes automatizados
+## 🧪 Qualidade e testes
+
+| Validação | Resultado |
+|---|---:|
+| Testes automatizados (Node.js) | 15/15 aprovados |
+| Checklist manual de funcionalidades | 150/150 aprovados |
+| Problemas relatados no checklist manual | 0 |
+| Validação no ambiente de produção | Pendente |
+
+Os resultados automatizados foram confirmados em uma cópia reconstruída com as atualizações do projeto. O resultado manual corresponde ao checklist preenchido pela responsável pelo projeto em 15/12/2026. Esses resultados não substituem os testes na hospedagem definitiva.
+
+### Executar os testes
 
 ```powershell
 npm test
 ```
 
-Os testes HTTP utilizam armazenamento temporário e verificam proteção de rotas, autenticação, rascunho, publicação e logout. Recomenda-se testar manualmente a responsividade e os uploads de imagens.
+Os testes utilizam armazenamento temporário e verificam autenticação, proteção de rotas, rascunho, publicação, logout, agenda, galeria, migração de fotos, redes sociais e compartilhamento. Recomenda-se testar manualmente a responsividade e os uploads de imagens.
 
 ## 🔒 Segurança
 
@@ -392,6 +445,8 @@ As credenciais são configuradas por variáveis de ambiente. O servidor recusa a
 - Os testes incluem cookies de produção, bloqueio de acesso anônimo, validação de origem e logout. HTTPS real, volume persistente, controles do proxy e backups externos devem ser verificados na hospedagem. Esta revisão não substitui uma auditoria de segurança independente.
 
 ## 🌍 Hospedagem e publicação
+
+**Status: desenvolvimento e testes locais concluídos; publicação em preparação.** A hospedagem, o armazenamento persistente em produção, os backups externos e os testes de HTTPS e compartilhamento ainda precisam ser configurados e verificados.
 
 <details>
 <summary><strong>Ver requisitos de produção e limitações atuais</strong></summary>
@@ -411,6 +466,10 @@ A origem pública deve ser configurada sem barra final. Adapte a porta e o diret
 
 </details>
 
+## 📸 Capturas de tela
+
+As capturas definitivas serão adicionadas após a revisão visual. A seção de galeria comentada neste README contém os caminhos sugeridos para os arquivos em `screenshots/`, sem exibir links quebrados enquanto as imagens não estiverem no repositório.
+
 ## 📌 Conteúdo e responsabilidade
 
 Os textos iniciais foram adaptados de materiais de referência para apresentar a gincana de 2026 como histórico. Datas, nomes, informações e links oficiais devem ser conferidos antes da publicação.
@@ -428,9 +487,3 @@ Desenvolvido por **Maria Eduarda Brito Lucheti Martioli**
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:C82035,50:780D20,100:150507&height=100&section=footer" alt="Rodapé decorativo Hurricanes" />
 
 </div>
-
-### Compartilhamento e lembretes de eventos
-
-Em **Apresentação**, configure a imagem (PNG/JPG/WebP, até 1 MB, ideal 1200 × 630), o título e a descrição de compartilhamento, além da opção de exibir o próximo evento. Campos vazios usam a apresentação, a logo do tema ativo ou a imagem padrão. A página pública fornece metadados Open Graph diretamente no HTML, sem depender de JavaScript; a imagem é servida pelo próprio backend, a partir da versão publicada. Configure `PUBLIC_ORIGIN` com o endereço HTTPS definitivo na hospedagem. Aplicativos podem manter a prévia antiga em cache; não é possível garantir a atualização imediata.
-
-O próximo evento usa a data e o horário de Campo Mourão (`America/Sao_Paulo`) e fica oculto se não houver evento futuro ou se a opção for desativada. O botão **Quero ser lembrado** oferece Google Agenda, Outlook e arquivo `.ics` para outros calendários. Eventos sem horário são de dia inteiro; eventos com horário usam duração inicial de uma hora, ajustável no calendário. O arquivo `.ics` sugere lembrete de um dia antes; o visitante deve confirmar o cadastro e as notificações no calendário escolhido. Não há cadastro de visitantes, envio de notificações pelo site nem sincronização de alterações posteriores. Os links de calendário também aparecem nos eventos da agenda pública.
