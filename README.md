@@ -1,583 +1,409 @@
- <div align="center">
+<div align="center">
 
-# 🌪️ HURRICANES
-### Site Institucional & Sistema de Gerenciamento de Conteúdo
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:150507,50:780D20,100:C82035&height=190&section=header&text=HURRICANES&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=Identidade%2C%20hist%C3%B3ria%20e%20conex%C3%A3o&descAlignY=62&descSize=16" alt="Banner Hurricanes" />
 
-**Uma plataforma web desenvolvida para preservar memórias, divulgar eventos e fortalecer a identidade da turma Hurricanes.**
+**Uma plataforma digital desenvolvida para preservar a história de uma turma.** 🌪️
 
-![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-F8D7DA?style=for-the-badge&logo=html5&logoColor=780D20)
+![CSS3](https://img.shields.io/badge/CSS3-F8D7DA?style=for-the-badge&logo=css&logoColor=780D20)
+![JavaScript](https://img.shields.io/badge/JavaScript-780D20?style=for-the-badge&logo=javascript&logoColor=FFFFFF)
+![Node.js](https://img.shields.io/badge/Node.js%2020%2B-C82035?style=for-the-badge&logo=nodedotjs&logoColor=FFFFFF)
+![JSON](https://img.shields.io/badge/JSON-780D20?style=for-the-badge&logo=json&logoColor=FFFFFF)
 
-![Status](https://img.shields.io/badge/STATUS-EM_DESENVOLVIMENTO-FFB703?style=flat-square)
-![Architecture](https://img.shields.io/badge/ARQUITETURA-MODULAR-6C63FF?style=flat-square)
-![Backend](https://img.shields.io/badge/BACKEND-NODE_HTTP_NATIVO-339933?style=flat-square)
+![Full Stack](https://img.shields.io/badge/Full%20Stack-150507?style=flat-square&logoColor=white)
+![CMS Próprio](https://img.shields.io/badge/CMS-Pr%C3%B3prio-C82035?style=flat-square)
+![Dependências externas](https://img.shields.io/badge/Depend%C3%AAncias%20externas-0-780D20?style=flat-square)
 
 </div>
 
 ---
 
-## 📖 Sobre o projeto
+## 🌪️ Sobre o projeto
 
-O **Hurricanes** é uma aplicação Full Stack desenvolvida para representar a identidade da turma, divulgar informações importantes e reunir registros de diferentes anos.
+**Hurricanes** é uma aplicação web Full Stack desenvolvida para representar a identidade da turma, divulgar eventos, valorizar patrocinadores e preservar memórias de diferentes anos.
 
-Mais do que um site institucional, o projeto conta com um **CMS (Content Management System)** próprio, permitindo que um administrador personalize a aparência e gerencie o conteúdo público sem modificar diretamente o código-fonte.
+A proposta vai além de um site institucional: a aplicação possui um **CMS (Content Management System) próprio**, que permite ao administrador gerenciar tanto o conteúdo quanto a identidade visual do site, sem precisar alterar diretamente o código-fonte.
 
-A aplicação foi construída com HTML, CSS, JavaScript e Node.js, utilizando o módulo HTTP nativo do Node, sem dependências externas.
+Um dos principais objetivos é proporcionar **autonomia administrativa**, permitindo que o site acompanhe as mudanças da turma ao longo dos anos sem depender constantemente de um desenvolvedor.
 
-### 🎯 Objetivos
+O backend utiliza exclusivamente recursos nativos do Node.js, sem Express ou dependências externas.
 
-- Desenvolver uma aplicação web responsiva e visualmente personalizada.
-- Criar um painel administrativo intuitivo e independente.
-- Implementar autenticação e proteção de rotas.
-- Permitir o gerenciamento dinâmico de conteúdos.
-- Separar alterações em rascunho do conteúdo publicado.
-- Organizar o backend em uma arquitetura modular.
-- Preservar registros históricos e a identidade visual da turma.
+## ✨ Funcionalidades
 
----
-
-## ✨ Principais funcionalidades
+<table>
+<tr>
+<td width="50%" valign="top">
 
 ### 🌐 Site público
 
-O site foi desenvolvido para oferecer uma experiência visual moderna, responsiva e acessível em diferentes tamanhos de tela.
+- Interface responsiva
+- Apresentação da turma
+- Identidades visuais temáticas
+- Agenda interativa de eventos
+- Galeria histórica de fotografias
+- Divulgação de patrocinadores
+- Links para redes sociais
+- Conteúdo dinâmico, sem login público
 
-| Funcionalidade | Descrição |
-|---|---|
-| 🎨 Identidade visual | Temas, cores, fontes, imagens e efeitos personalizáveis |
-| 📱 Responsividade | Layout adaptado para computadores e dispositivos móveis |
-| 📅 Agenda de eventos | Calendário interativo com eventos da turma |
-| 📸 Galeria histórica | Organização de fotografias por ano e categoria |
-| 🤝 Patrocinadores | Divulgação de empresas apoiadoras |
-| 🔗 Redes sociais | Integração por links com Instagram, WhatsApp e YouTube |
-| 📝 Conteúdo dinâmico | Textos, seções e botões administráveis |
-| 🌪️ Temas históricos | Identidades visuais preservadas para diferentes anos |
+</td>
+<td width="50%" valign="top">
 
-O acesso ao site público não exige autenticação.
+### ⚙️ Área administrativa
 
-### 🔐 Painel administrativo
+- Login e gerenciamento de sessão
+- Personalização de cores, fontes e logo
+- Biblioteca de texturas decorativas
+- Edição de textos, botões e seções
+- Gerenciamento de eventos e fotografias
+- Cadastro de patrocinadores
+- Controle de visibilidade e ordenação
+- Prévia, rascunho, publicação e descarte
 
-O projeto possui uma área administrativa exclusiva, protegida por autenticação.
+</td>
+</tr>
+</table>
 
-Por meio do painel, o administrador pode:
+## 🌟 Diferenciais do projeto
 
-- Personalizar a identidade visual.
-- Alterar textos, títulos e botões.
-- Gerenciar a visibilidade e a ordem das seções.
-- Administrar imagens e conteúdos históricos.
-- Cadastrar eventos no calendário.
-- Configurar patrocinadores e redes sociais.
-- Visualizar alterações antes da publicação.
-- Salvar rascunhos e publicar conteúdos.
-- Descartar alterações não publicadas.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-**Diferencial:** o gerenciamento das principais funcionalidades não exige alterações manuais nos arquivos HTML, CSS ou JavaScript.
+### 🎨 Identidade visual dinâmica
 
----
+Personalização de temas, cores, tipografia, fundos, iluminação e texturas diretamente pelo painel administrativo.
 
-## 🎨 Sistema de identidade visual
+</td>
+<td width="50%" valign="top">
 
-O Hurricanes permite a personalização da aparência do site diretamente pelo painel administrativo.
+### 📝 CMS independente
 
-### Personalizações disponíveis
+Gerenciamento de conteúdo sem alterações no código, com separação entre rascunho e publicação.
 
-| Elemento | Possibilidades |
-|---|---|
-| Cores | Personalização das cores do tema |
-| Tipografia | Ajuste de fontes |
-| Plano de fundo | Imagens, transparência e iluminação |
-| Texturas | Biblioteca de texturas decorativas |
-| Logo | Personalização da identidade da turma |
-| Seções | Ordem, visibilidade e conteúdo |
-| Botões | Textos e destinos configuráveis |
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-### 🕸️ Biblioteca de texturas
+### 🔐 Autenticação administrativa
 
-O sistema disponibiliza texturas originais e permite cadastrar até **8 texturas personalizadas**.
+Cookies de sessão, proteção de rotas, verificação de senha com scrypt e limitação de tentativas de login.
 
-Cada textura pode ter:
+</td>
+<td valign="top">
 
-- Nome identificador.
-- Imagem PNG, JPG ou WebP.
-- Tamanho configurável.
-- Opacidade ajustável.
-- Pré-visualização.
-- Associação ao tema escolhido.
+### ⚡ Backend sem dependências
 
-O tamanho máximo por imagem é de 250 KB.
+Servidor HTTP desenvolvido com recursos nativos do Node.js e arquitetura modular.
 
-As texturas permanecem disponíveis na biblioteca mesmo quando não estão sendo utilizadas. Os padrões originais são protegidos contra edição.
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-### Temas históricos
+### 📅 Preservação histórica
 
-A aplicação inclui identidades visuais de exemplo:
+Temas, eventos e registros de diferentes anos organizados sem perder as identidades visuais anteriores.
 
-**2025 — Aviação**
+</td>
+<td valign="top">
 
-**2026 — Black Widows**
+### 🧪 Testes automatizados
 
-O conteúdo é compartilhado entre os temas, enquanto as características visuais de cada identidade são preservadas.
+Testes HTTP locais para autenticação, proteção de rotas e gerenciamento do conteúdo publicado.
 
----
+</td>
+</tr>
+</table>
 
-## 📝 Gerenciamento de conteúdo
+## 🧩 Regras de negócio
 
-Uma das principais funcionalidades do projeto é o fluxo de edição e publicação.
+<details>
+<summary><strong>🎨 Identidade visual e temas</strong></summary>
 
-```text
-PAINEL ADMINISTRATIVO
-         |
-         v
-   Editar conteúdo
-         |
-         v
-   Salvar rascunho
-         |
-         v
-   Visualizar prévia
-         |
-         v
-   Publicar alterações
-         |
-         v
-      SITE PÚBLICO
+- Temas de exemplo: 2025 — Aviação e 2026 — Black Widows.
+- O conteúdo é compartilhado entre os temas; suas configurações visuais são preservadas.
+- Cores, fontes, logo, fundo, transparência e intensidade da iluminação são personalizáveis.
+- A biblioteca permite até oito texturas personalizadas, em PNG, JPG ou WebP, com até 250 KB por arquivo.
+- Tamanho e opacidade das texturas podem ser ajustados e visualizados em uma prévia.
+- Os padrões originais são somente leitura. Texturas cadastradas permanecem na biblioteca, mesmo quando não utilizadas; não há exclusão.
+
+</details>
+
+<details>
+<summary><strong>📝 Rascunho, prévia e publicação</strong></summary>
+
+- Alterações podem ser salvas sem modificar o site público.
+- A prévia permite conferir o conteúdo antes de publicar.
+- A publicação disponibiliza as alterações aos visitantes.
+- Descartar o rascunho restaura conteúdos e temas publicados, sem alterar o site público.
+- Novas texturas já salvas na biblioteca são preservadas; edições de texturas publicadas são revertidas.
+- Alterações locais não salvas são descartadas.
+
+</details>
+
+<details>
+<summary><strong>📅 Agenda de eventos</strong></summary>
+
+- Cadastro, alteração e exclusão de eventos por data.
+- Consulta pública por dia ou mês, de janeiro de 2025 a dezembro de 2028.
+- Capacidade de até 200 eventos.
+- A agenda é independente do tema visual.
+- Cadastre ou altere o evento antes de salvar o rascunho ou publicar.
+
+</details>
+
+<details>
+<summary><strong>📸 Galeria histórica e enquadramento</strong></summary>
+
+- Organização por ano (2025 a 2028) e categoria: Filantrópica, Recreativa, Esportiva, Cultural ou Outros momentos.
+- Filtros independentes do tema visual, com ordem cronológica e reorganização dentro da categoria.
+- Fotos sem ano permanecem disponíveis em Todos os anos e podem ser classificadas posteriormente.
+- O site público exibe apenas os anos com fotos publicadas; o painel mantém os quatro anos disponíveis.
+- Zoom de 100% a 300%, posição horizontal e vertical de 0% a 100% e prévia em proporção 4:3.
+- A imagem original é preservada; substituir o arquivo restaura o enquadramento padrão.
+- Limite de 32 fotos, com até 500 KB cada.
+
+</details>
+
+<details>
+<summary><strong>🤝 Patrocinadores e redes sociais</strong></summary>
+
+- Cadastro de até 12 patrocinadores, com nome e logotipo PNG, JPG ou WebP de até 150 KB.
+- Personalização do título, convite, textos, ordem dos patrocinadores e contato HTTPS pelo WhatsApp.
+- Instagram, WhatsApp e YouTube podem ser exibidos ou ocultados individualmente no rodapé.
+- O Instagram também alimenta o botão do topo; o WhatsApp dos patrocinadores é independente.
+- Links vazios não são exibidos. A galeria permanece exclusivamente de fotos.
+- Todas as alterações seguem o fluxo de rascunho, publicação e descarte.
+
+</details>
+
+<details>
+<summary><strong>🔐 Controle de acesso</strong></summary>
+
+- O site público não exige login.
+- Existe uma única conta administrativa, configurada por variáveis de ambiente.
+- Não há cadastro público ou recuperação de senha por e-mail.
+- A alteração da senha administrativa exige atualizar a variável de ambiente e reiniciar o processo.
+
+</details>
+
+## 🔄 Fluxo de gerenciamento de conteúdo
+
+```mermaid
+flowchart TD
+    A[Login administrativo] --> B[Editar conteúdo e identidade visual]
+    B --> C[Salvar rascunho]
+    C --> D[Visualizar prévia]
+    D --> E{Publicar?}
+    E -->|Sim| F[Atualizar site público]
+    E -->|Revisar| B
+    E -->|Descartar| G[Restaurar versão publicada]
+    classDef red fill:#780D20,stroke:#C82035,color:#FFFFFF;
+    classDef light fill:#F8D7DA,stroke:#C82035,color:#150507;
+    class A,B,C,D,F red;
+    class E,G light;
 ```
 
-### Estados do conteúdo
+<!-- GALERIA DO PROJETO: adicione as capturas reais à pasta screenshots/.
+Descomente esta seção depois de conferir os nomes dos arquivos.
 
-| Estado | Comportamento |
+<h2 align="center">📸 Galeria do Projeto</h2>
+<p align="center">Conheça as interfaces públicas e administrativas do <b>Hurricanes</b>.</p>
+
+<h3 align="center">🌪️ Experiência do visitante</h3>
+<h4 align="center">01 • Página inicial — Black Widows</h4>
+<p align="center"><img src="screenshots/pagina-inicial.png" alt="Página inicial" width="850"></p>
+<h4 align="center">02 • Tema Aviação</h4>
+<p align="center"><img src="screenshots/tema-aviacao.png" alt="Tema Aviação" width="850"></p>
+<h4 align="center">03 • Agenda e eventos</h4>
+<p align="center"><img src="screenshots/agenda.png" alt="Agenda pública" width="850"></p>
+
+<h3 align="center">⚙️ Experiência administrativa</h3>
+<h4 align="center">04 • Login</h4>
+<p align="center"><img src="screenshots/login.png" alt="Login administrativo" width="850"></p>
+<h4 align="center">05 • Painel administrativo</h4>
+<p align="center"><img src="screenshots/painel-admin.png" alt="Painel administrativo" width="850"></p>
+<h4 align="center">06 • Identidade visual</h4>
+<p align="center"><img src="screenshots/identidade-visual.png" alt="Editor de identidade visual" width="850"></p>
+<h4 align="center">07 • Prévia e publicação</h4>
+<p align="center"><img src="screenshots/publicacao.png" alt="Gerenciamento da publicação" width="850"></p>
+-->
+
+## 🛠️ Tecnologias e arquitetura
+
+| Camada | Tecnologias |
 |---|---|
-| Rascunho | Alterações salvas sem modificar o site público |
-| Publicado | Conteúdo disponível para os visitantes |
-| Descartado | Restauração do conteúdo publicado |
+| Interface | HTML5, CSS3 e JavaScript |
+| Servidor | Node.js 20+ e HTTP nativo |
+| Persistência | JSON local |
+| Autenticação | Cookies, sessões e Node Crypto (scrypt) |
+| Testes | Testes HTTP automatizados |
+| Versionamento | Git e GitHub |
 
-O administrador pode descartar o rascunho e restaurar a versão publicada.
+O sistema separa as responsabilidades do **frontend** e do **backend**, organizando o processamento das requisições em rotas, controllers, serviços e middlewares.
 
-Novas texturas já salvas na biblioteca são preservadas, enquanto edições de texturas publicadas podem ser revertidas.
+### Arquitetura da aplicação
 
-Esse fluxo permite atualizar o site sem disponibilizar imediatamente alterações incompletas.
+```mermaid
+flowchart TD
+    V[Visitante] --> P[Site público]
+    A[Administrador] --> M[Painel administrativo]
+    P --> H[Servidor HTTP - Node.js]
+    M --> H
+    H --> R[Routes]
+    R --> C[Controllers]
+    R -.-> S[Middlewares de segurança]
+    C --> T[Services]
+    T --> J[(Persistência JSON)]
+    T --> L[Sessões em memória]
+    classDef red fill:#780D20,stroke:#C82035,color:#FFFFFF;
+    classDef light fill:#F8D7DA,stroke:#C82035,color:#150507;
+    class H,R,C,T red;
+    class V,A,P,M,S,J,L light;
+```
 
----
+### Estrutura de pastas
 
-## 📅 Agenda de eventos
-
-O projeto possui um calendário interativo para divulgar e consultar eventos da turma.
-
-### Funcionalidades
-
-- Cadastro de eventos por data.
-- Alteração e exclusão de eventos.
-- Navegação mensal pelo calendário.
-- Consulta de eventos por dia ou mês.
-- Gerenciamento pelo painel administrativo.
-- Independência entre agenda e tema visual.
-
-**Período disponível:** janeiro de 2025 a dezembro de 2028.
-
-**Capacidade atual:** até 200 eventos.
-
-As alterações respeitam o fluxo de rascunho e publicação.
-
----
-
-## 📸 Galeria histórica
-
-A galeria foi desenvolvida para organizar registros da turma de maneira cronológica.
-
-### Organização
-
-**Anos disponíveis:** 2025, 2026, 2027 e 2028.
-
-**Categorias:**
-
-- Filantrópica.
-- Recreativa.
-- Esportiva.
-- Cultural.
-- Outros momentos.
-
-Os filtros permitem combinar ano e categoria, independentemente do tema visual ativo.
-
-### Enquadramento das imagens
-
-O painel disponibiliza ferramentas para ajustar a apresentação das fotografias.
-
-| Recurso | Configuração |
-|---|---|
-| Zoom | 100% a 300% |
-| Posição horizontal | 0% a 100% |
-| Posição vertical | 0% a 100% |
-| Proporção da prévia | 4:3 |
-| Restaurar enquadramento | Disponível |
-| Preservação do original | Sim |
-
-Ao substituir uma fotografia, o enquadramento retorna ao padrão.
-
-### Limitações atuais
-
-- Até 32 fotografias.
-- Até 500 KB por imagem.
-- Limite geral de 40 MB por requisição.
-
-O armazenamento atual em JSON é provisório.
-
----
-
-## 🤝 Patrocinadores e redes sociais
-
-O sistema permite configurar a divulgação de patrocinadores e os canais oficiais da turma.
-
-### Patrocinadores
-
-O administrador pode cadastrar até **12 empresas**, incluindo:
-
-- Nome.
-- Logotipo.
-- Organização da lista.
-- Texto de apresentação.
-- Convite para novos patrocinadores.
-- Link HTTPS do WhatsApp.
-
-São aceitos arquivos PNG, JPG e WebP de até 150 KB por logotipo.
-
-### Redes sociais
-
-Os links do Instagram, WhatsApp e YouTube podem ser configurados no painel.
-
-Cada rede possui uma opção independente para exibição no rodapé.
-
-Links não configurados permanecem ocultos.
-
-O Instagram também pode aparecer no topo do site, enquanto o WhatsApp dos patrocinadores possui configuração independente.
-
----
-
-## 🔒 Autenticação e segurança
-
-O painel administrativo foi desenvolvido com mecanismos de proteção para restringir o acesso às funcionalidades de gerenciamento.
-
-| Recurso | Implementação |
-|---|---|
-| Autenticação | Login administrativo |
-| Senhas | Verificação utilizando `scrypt` |
-| Sessões | Cookies HttpOnly |
-| Política de cookies | SameSite |
-| Ambiente de produção | Cookie Secure |
-| Controle de acesso | Rotas administrativas protegidas |
-| Proteção contra tentativas repetidas | Limitação de tentativas de login |
-| Credenciais | Variáveis de ambiente |
-| Cadastro público | Desabilitado |
-
-### Sessões administrativas
-
-A autenticação utiliza cookies para manter a sessão do administrador.
-
-O atributo `HttpOnly` impede que o JavaScript executado no navegador leia diretamente o cookie de sessão.
-
-Em produção, o atributo `Secure` restringe o envio do cookie a conexões HTTPS.
-
-O sistema possui um único administrador, sem cadastro público de usuários.
-
-**Observação técnica:** as sessões e os limites de login são mantidos em memória. Reiniciar o servidor encerra as sessões existentes.
-
----
-
-## 🛠️ Tecnologias utilizadas
-
-| Tecnologia | Aplicação |
-|---|---|
-| HTML5 | Estrutura das páginas |
-| CSS3 | Estilização, responsividade e efeitos visuais |
-| JavaScript | Interatividade e funcionalidades do frontend |
-| Node.js 20+ | Execução do backend |
-| HTTP nativo | Servidor e processamento de requisições |
-| JSON | Persistência local do conteúdo |
-| Node Crypto | Recursos criptográficos para autenticação |
-| Git e GitHub | Versionamento e documentação |
-
-### Por que utilizar HTTP nativo?
-
-Nesta versão, o backend foi desenvolvido sem Express ou outras dependências externas.
-
-Essa abordagem permite trabalhar diretamente com os recursos nativos do Node.js, incluindo:
-
-- Recebimento e processamento de requisições HTTP.
-- Encaminhamento de rotas.
-- Manipulação de cookies.
-- Controle de respostas.
-- Implementação de autenticação.
-- Organização de controllers e middlewares.
-
-A escolha também simplifica a execução local, dispensando a instalação de pacotes externos.
-
----
-
-## 🏗️ Arquitetura do projeto
-
-A aplicação possui uma organização modular, separando apresentação, regras de negócio, autenticação e persistência.
+<details>
+<summary><strong>Visualizar organização do projeto</strong></summary>
 
 ```text
 hurricanes/
-│
 ├── frontend/
 │   ├── css/
 │   └── scripts/
-│
 ├── backend/
 │   ├── server.mjs
-│   │
 │   ├── routes/
 │   ├── controllers/
 │   ├── services/
 │   ├── middlewares/
 │   ├── config/
 │   ├── utils/
-│   │
 │   └── data/
 │       └── initial.mjs
-│
 ├── data/
 │   └── site.json
-│
 ├── test/
-│
 ├── .env.example
 └── package.json
 ```
 
-### Responsabilidades
-
 | Diretório | Responsabilidade |
 |---|---|
-| `frontend/` | Interface pública e administrativa |
-| `routes/` | Definição e encaminhamento de URLs |
-| `controllers/` | Processamento das requisições |
+| `frontend/` | Interfaces HTML, estilos e scripts separados |
+| `backend/server.mjs` | Inicialização do servidor HTTP |
+| `routes/` | Encaminhamento de URLs |
+| `controllers/` | Lógica das requisições |
 | `services/` | Autenticação, sessões e persistência |
-| `middlewares/` | Validações e controle de acesso |
-| `config/` | Configurações do ambiente |
-| `utils/` | Funções auxiliares e validação de dados |
-| `backend/data/` | Conteúdo inicial de exemplo |
-| `data/` | Dados persistidos localmente |
+| `middlewares/` | Segurança, origem e controle de acesso |
+| `config/` e `utils/` | Configurações, leitura e validação de dados |
+| `backend/data/` | Conteúdo inicial versionado |
+| `data/` | Dados gerados em execução, não versionados |
 | `test/` | Testes automatizados |
 
-A separação de responsabilidades facilita a manutenção e a evolução do projeto.
-
----
+</details>
 
 ## 💾 Persistência de dados
 
-Atualmente, o Hurricanes utiliza armazenamento local em JSON.
+A versão atual utiliza o arquivo `data/site.json`, criado automaticamente durante a execução. Não é necessário instalar PostgreSQL ou executar scripts SQL.
 
-O arquivo `data/site.json` é criado automaticamente durante a execução.
+O armazenamento em JSON simplifica a execução local, mas exige um diretório gravável e backups periódicos para preservar os conteúdos e configurações. O limite geral por requisição é de 40 MB.
 
-### Características
+## 🚀 Como executar localmente
 
-- Persistência local do conteúdo.
-- Dados iniciais versionados.
-- Separação entre dados de execução e código-fonte.
-- Armazenamento de conteúdos e configurações.
-- Ausência de dependência de banco de dados externo.
-
-Não é necessário instalar PostgreSQL ou executar scripts SQL.
-
-**Importante:** o diretório de dados deve ser preservado e incluído em uma rotina de backup para evitar perda de alterações.
-
-Para uma futura evolução, a persistência poderá ser migrada para um banco de dados.
-
----
-
-## 🚀 Como executar o projeto
+<details>
+<summary><strong>Ver instruções de instalação (Windows / PowerShell)</strong></summary>
 
 ### Pré-requisitos
 
-- Node.js 20 ou superior.
-- Visual Studio Code ou outro editor.
-- Terminal PowerShell no Windows.
+- Node.js 20 ou superior e npm
+- Editor de código, como o VS Code
 
-### 1. Abra o projeto
+### 1. Abra a pasta do projeto
 
-Abra a pasta `hurricanes` no VS Code.
-
-### 2. Verifique a versão do Node.js
+Abra `hurricanes` no VS Code e confira a versão do Node.js:
 
 ```powershell
 node -v
 ```
 
-### 3. Configure as variáveis de ambiente
-
-Crie o arquivo `.env` a partir do exemplo:
+### 2. Configure o ambiente
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure o e-mail administrativo e uma senha exclusiva com pelo menos 12 caracteres.
+Edite o arquivo `.env` com seu e-mail administrativo e uma senha forte, exclusiva, de pelo menos 12 caracteres.
 
-**Nunca publique o arquivo `.env` no GitHub.**
+> Nunca publique o arquivo `.env` ou credenciais reais no GitHub.
 
-### 4. Inicie o servidor
+### 3. Inicie o servidor
 
 ```powershell
 npm start
 ```
 
-### 5. Acesse a aplicação
+### 4. Acesse a aplicação
 
-**Site público**
+| Interface | Endereço |
+|---|---|
+| Site público | http://localhost:3000 |
+| Painel administrativo | http://localhost:3000/admin |
 
-```text
-http://localhost:3000
-```
+Não é necessário instalar dependências externas, utilizar Live Server ou configurar um banco de dados.
 
-**Painel administrativo**
-
-```text
-http://localhost:3000/admin
-```
-
-Não é necessário utilizar Live Server.
-
----
+</details>
 
 ## 🧪 Testes automatizados
-
-O projeto conta com testes HTTP locais para verificar funcionalidades importantes do sistema.
-
-Execute:
 
 ```powershell
 npm test
 ```
 
-### Cobertura funcional descrita
+Os testes HTTP utilizam armazenamento temporário e verificam proteção de rotas, autenticação, rascunho, publicação e logout. Recomenda-se testar manualmente a responsividade e os uploads de imagens.
 
-| Funcionalidade | Verificação |
-|---|---|
-| Proteção de rotas | Acesso restrito |
-| Autenticação | Login administrativo |
-| Rascunhos | Armazenamento de alterações |
-| Publicação | Atualização do conteúdo público |
-| Logout | Encerramento da sessão |
+## 🔒 Segurança
 
-Os testes utilizam armazenamento temporário.
+A aplicação utiliza cookies de sessão `HttpOnly`, política `SameSite`, atributo `Secure` em produção, verificação de senha com `scrypt`, limitação de tentativas de login e proteção das rotas administrativas.
 
-Também é recomendado validar manualmente a responsividade e o envio de imagens pelo navegador.
+As credenciais são configuradas por variáveis de ambiente. Sessões e limites de login são mantidos em memória, portanto reinícios encerram sessões e a implantação atual deve utilizar uma única instância.
 
----
+## 🌍 Hospedagem e publicação
 
-## 🌍 Publicação e hospedagem
+<details>
+<summary><strong>Ver requisitos de produção e limitações atuais</strong></summary>
 
-A arquitetura atual exige um ambiente capaz de executar continuamente um processo Node.js e manter um diretório de dados persistente.
-
-### Requisitos de hospedagem
-
-- Suporte ao Node.js.
-- Armazenamento persistente.
-- HTTPS.
-- Variáveis de ambiente.
-- Configuração de domínio.
-- Processo de servidor contínuo.
-
-A versão atual **não é adequada para publicação direta no GitHub Pages ou para uso na Vercel sem adaptações**, devido ao modelo de execução e armazenamento utilizado.
-
-### Variáveis de produção
+A aplicação requer um processo Node.js contínuo, disco persistente, HTTPS, variáveis de ambiente e configuração de domínio. GitHub Pages não executa esse backend; a versão atual também não é adequada à Vercel sem adaptações no modelo de persistência e execução.
 
 ```env
 NODE_ENV=production
-PUBLIC_ORIGIN=https://seu-dominio.com
+PUBLIC_ORIGIN=https://endereco-real
 ADMIN_EMAIL=seu-email
 ADMIN_PASSWORD=sua-senha-segura
 PORT=3000
-DATA_DIR=/caminho/do/armazenamento
+DATA_DIR=/caminho/do/disco-persistente
 ```
 
-Os valores devem ser adaptados ao serviço de hospedagem.
+A origem pública deve ser configurada sem barra final. Adapte a porta e o diretório ao serviço escolhido. Revise segurança, backups, proxy e limites de recursos antes de expor a aplicação publicamente. A disponibilidade, os custos e o endereço da hospedagem ainda não foram verificados.
 
-### Considerações importantes
+</details>
 
-- Utilizar uma única instância do servidor.
-- Configurar corretamente o proxy e o HTTPS.
-- Preservar o armazenamento persistente.
-- Implementar uma rotina de backups.
-- Revisar os controles de segurança antes da exposição pública.
-- Avaliar limites de recursos e capacidade de armazenamento.
+## 📌 Conteúdo e responsabilidade
 
-A versão atual não possui recuperação de senha por e-mail. A alteração da senha administrativa é realizada pelas variáveis de ambiente, seguida da reinicialização do processo.
+Os textos iniciais foram adaptados de materiais de referência para apresentar a gincana de 2026 como histórico. Datas, nomes, informações e links oficiais devem ser conferidos antes da publicação.
 
----
-
-## 📌 Limitações conhecidas
-
-| Recurso | Limitação atual |
-|---|---|
-| Persistência | Arquivo JSON local |
-| Sessões | Armazenadas em memória |
-| Administradores | Uma conta administrativa |
-| Recuperação de senha | Não disponível por e-mail |
-| Galeria | Até 32 fotos |
-| Eventos | Até 200 registros |
-| Texturas personalizadas | Até 8 |
-| Patrocinadores | Até 12 |
-| Upload por requisição | Até 40 MB |
-
-Essas limitações fazem parte da implementação atual e ajudam a definir possíveis melhorias futuras.
-
----
-
-## 🔮 Possíveis evoluções
-
-Entre as melhorias que podem ser consideradas para versões futuras:
-
-- [ ] Migração da persistência para PostgreSQL.
-- [ ] Armazenamento externo de imagens.
-- [ ] Recuperação de senha por e-mail.
-- [ ] Gerenciamento de múltiplos administradores.
-- [ ] Sessões persistentes.
-- [ ] Ampliação dos testes automatizados.
-- [ ] Monitoramento e registro de erros em produção.
-- [ ] Implantação em hospedagem com domínio próprio.
-
----
-
-## 💡 Conhecimentos aplicados
-
-O desenvolvimento do Hurricanes reúne diferentes competências de desenvolvimento Full Stack.
-
-**Frontend:** criação de interfaces responsivas, personalização visual, manipulação do DOM e interação com APIs.
-
-**Backend:** servidor HTTP, roteamento, controllers, middlewares, autenticação e validação de requisições.
-
-**Segurança:** hash de senhas, cookies de sessão, proteção de rotas e gerenciamento de credenciais.
-
-**Arquitetura:** separação de responsabilidades, modularização e organização do código.
-
-**Engenharia de software:** versionamento, testes automatizados, documentação e gerenciamento de conteúdo.
-
----
-
-## ⚠️ Conteúdo e direitos de uso
-
-Os textos iniciais foram adaptados de materiais de referência e devem ser revisados antes da publicação.
-
-Confirme nomes, datas, informações e links oficiais.
-
-Utilize apenas fotografias, logotipos e outros materiais cuja divulgação tenha sido autorizada.
-
-A aplicação não inclui fotografias da turma por padrão.
+Não há fotografias da turma incluídas por padrão. Utilize apenas imagens, logotipos, contatos e informações autorizados para divulgação pública.
 
 ---
 
 <div align="center">
 
-### 🌪️ HURRICANES
+**Hurricanes — cada ano, uma história. Uma turma, uma identidade. 🌪️**
 
-**Mais do que um site. Um espaço digital para preservar histórias, divulgar conquistas e representar uma turma.**
+Desenvolvido por **Maria Eduarda Brito Lucheti Martioli**
 
-Desenvolvido com dedicação, criatividade e tecnologia.
-
-**Full Stack Development | Node.js | JavaScript | CMS**
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:C82035,50:780D20,100:150507&height=100&section=footer" alt="Rodapé decorativo Hurricanes" />
 
 </div>
