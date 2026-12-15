@@ -8,13 +8,14 @@ function mark(){const n=el('span','brand-mark');n.innerHTML='<svg viewBox="0 0 8
 // The gallery is historical content, independent of the currently active theme.
 export const galleryYears=['2025','2026','2027','2028'];
 export const galleryDays=[['filantropica','Filantrópica'],['recreativa','Recreativa'],['esportiva','Esportiva'],['cultural','Cultural']];
-export const galleryDayName=day=>galleryDays.find(([key])=>key===day)?.[1]||'Dia não definido';
+export const galleryCategory=day=>galleryDays.some(([key])=>key===day)?day:'outros';
+export const galleryDayName=day=>galleryDays.find(([key])=>key===day)?.[1]||'Outros momentos';
 export function filterGallery(photos,year='',day=''){
   const rank=(list,value)=>{const i=list.indexOf(value);return i<0?list.length:i};
-  return photos.filter(p=>(!year||p.year===year)&&(!day||p.day===day)).sort((a,b)=>rank(galleryYears,a.year)-rank(galleryYears,b.year)||rank(galleryDays.map(([key])=>key),a.day)-rank(galleryDays.map(([key])=>key),b.day));
+  return photos.filter(p=>(!year||p.year===year)&&(!day||galleryCategory(p.day)===day)).sort((a,b)=>rank(galleryYears,a.year)-rank(galleryYears,b.year)||rank(galleryDays.map(([key])=>key),a.day)-rank(galleryDays.map(([key])=>key),b.day));
 }
 function photoGallery(photos){
-  const g=el('section','photo-gallery');g.append(el('h2','','Nossas memórias'),el('p','gallery-description','Reviva os momentos da nossa gincana, de todos os anos.'));
+  const g=el('section','photo-gallery');g.append(el('h2','','Nossas memórias'),el('p','gallery-description','Reviva a gincana e outros momentos especiais da nossa turma, de todos os anos.'));
   const filters=el('div','gallery-filters'),years=el('div','gallery-filter-row'),days=el('div','gallery-filter-row');
   const grid=el('div','photo-grid'),count=el('p','gallery-count');count.setAttribute('aria-live','polite');
   let year='',day='';
@@ -24,7 +25,7 @@ function photoGallery(photos){
   }
   function render(){
     filterGroup(years,'Ano',[['','Todos os anos'],...galleryYears.map(y=>[y,y])],year,v=>year=v);
-    filterGroup(days,'Dia da gincana',[['','Todos os dias'],...galleryDays.map(([key,name],i)=>[key,`${i+1} · ${name}`])],day,v=>day=v);
+    filterGroup(days,'Categoria',[['','Todos os momentos'],...galleryDays.map(([key,name],i)=>[key,`${i+1} · ${name}`]),['outros','Outros momentos']],day,v=>day=v);
     const visible=filterGallery(photos,year,day);grid.replaceChildren();count.textContent=visible.length===1?'1 foto':`${visible.length} fotos`;
     if(!visible.length){grid.append(el('p','gallery-empty','Ainda não há fotos para esta seleção.'));return}
     for(const photo of visible){const f=el('figure','photo-card'),im=el('img');im.src=photo.image;im.alt=photo.caption||'Foto da turma';im.loading='lazy';f.append(im);const info=el('figcaption','photo-info');info.append(el('span','photo-category',`${photo.year||'Ano não definido'} · ${galleryDayName(photo.day)}`));if(photo.caption)info.append(el('span','photo-caption',photo.caption));f.append(info);grid.append(f)}

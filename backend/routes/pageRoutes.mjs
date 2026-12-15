@@ -8,6 +8,7 @@ const files = {
   '/admin/': 'admin.html',
   '/admin/preview': 'index.html',
   '/css/styles.css': 'css/styles.css',
+  '/css/admin.css': 'css/admin.css',
   '/scripts/site.js': 'scripts/site.js',
   '/scripts/admin.js': 'scripts/admin.js',
   '/scripts/shared.js': 'scripts/shared.js',

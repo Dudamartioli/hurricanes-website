@@ -1,4 +1,4 @@
-import {el,galleryYears,galleryDays,galleryDayName,filterGallery} from './shared.js';
+import {el,galleryYears,galleryDays,galleryDayName,galleryCategory,filterGallery} from './shared.js';
 const $=id=>document.getElementById(id);let d, current=null, savedSnapshot="";
 async function api(path,body){const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error||'Não foi possível continuar.');return data}
 function status(msg){$('status').textContent=msg}
@@ -44,60 +44,60 @@ function draw(){const host=$('editor');host.replaceChildren();$('dashboard').hid
  if(current==='presentation'){const main=card('02 / Apresentação');[['Título','title'],['Subtítulo','subtitle'],['Introdução','intro','textarea'],['Instituição / campus','campus'],['Aviso (deixe vazio para ocultar)','notice','textarea'],['Link oficial do Instagram (HTTPS) — botão no topo do site','instagram']].forEach(([label,key,type])=>field(main,label,c,key,type));}if(current==='sections'){const sections=card('03 / Seções e botões');sections.append(el('p','hint','Adicione quantos botões precisar em cada seção. Eles só aparecem no site quando têm texto e um endereço HTTPS. Desative campanhas encerradas ou altere o aviso.'));
  c.sections.forEach((s,index)=>{const item=el('div','section-editor section-block');const heading=el('div','section-heading');const title=el('h3','','Seção '+String(index+1).padStart(2,'0'));const sectionName=el('span','section-heading-name',s.title||'Sem título');heading.append(title,sectionName);item.append(heading);const check=el('label','check');const input=el('input');input.type='checkbox';input.checked=s.visible;input.onchange=()=>{s.visible=input.checked;refresh()};check.append(input,document.createTextNode(' Visível no site'));item.append(check);const titleField=field(item,'Título',s,'title');titleField.addEventListener('input',()=>{sectionName.textContent=s.title||'Sem título'});field(item,'Texto',s,'body','textarea');field(item,'Ícone',s,'icon','select',[['users','Pessoas'],['heart','Coração'],['gift','Doação'],['target','Alvo'],['star','Estrela'],['link','Link']]);const links=el('div','button-editor-list');item.append(links);links.append(el('h4','','Botões da seção'));s.buttons ??= (s.button||s.url ? [{text:s.button||'',url:s.url||''}] : []);delete s.button;delete s.url;
  const drawButtons=()=>{links.replaceChildren(el('h4','','Botões da seção'));s.buttons.forEach((b,i)=>{const group=el('div','button-editor');const head=el('div','button-editor-head');head.append(el('span','','Botão '+(i+1)));btn(head,'Remover botão',()=>{s.buttons.splice(i,1);drawButtons();refresh()});group.append(head);field(group,'Texto do botão',b,'text');field(group,'Endereço do botão (HTTPS)',b,'url');links.append(group)});btn(links,'+ Adicionar botão',()=>{s.buttons.push({text:'',url:''});drawButtons();refresh();links.querySelector('.button-editor:last-of-type input')?.focus()},'add-button')};drawButtons();const actions=el('div','editor-actions');item.append(actions);btn(actions,'↑ Subir',()=>{if(index>0){[c.sections[index-1],c.sections[index]]=[s,c.sections[index-1]];draw()}});btn(actions,'↓ Descer',()=>{if(index<c.sections.length-1){[c.sections[index+1],c.sections[index]]=[s,c.sections[index+1]];draw()}});btn(actions,'Excluir',()=>{if(confirm('Excluir esta seção do rascunho?')){c.sections.splice(index,1);draw()}});sections.append(item)});btn(sections,'+ Adicionar seção',()=>{if(c.sections.length>=30)return status('Limite de 30 seções.');c.sections.push({id:crypto.randomUUID(),icon:'star',title:'Nova seção',body:'',buttons:[],visible:true});draw()});}if(current==='gallery')drawGallery(c);if(current==='sponsors')drawSponsors(c);refresh()}
-async function open(){d=await api('/api/admin/draft');$('login').hidden=true;$('workspace').hidden=false;d.content.gallery??=[];d.textures??=[];savedSnapshot=JSON.stringify(d);dashboard();draw()}
+async function open(){d=await api('/api/admin/draft');$('login').hidden=true;$('workspace').before($('status'));document.body.classList.remove('is-locked');$('workspace').hidden=false;$('logout').hidden=false;d.content.gallery??=[];d.textures??=[];savedSnapshot=JSON.stringify(d);dashboard();draw()}
 $('login-form').onsubmit=async e=>{e.preventDefault();try{const f=new FormData(e.target);await api('/api/login',{email:f.get('email'),password:f.get('password')});e.target.reset();await open();status('Acesso autorizado.')}catch(e){status(e.message)}};
 $('save').onclick=async()=>{if(newTexture)return status('Conclua ou cancele o cadastro da textura antes de salvar.');try{await api('/api/admin/save',d);savedSnapshot=JSON.stringify(d);status('Rascunho salvo. O site público não mudou.')}catch(e){status(e.message)}};
 $('publish').onclick=async()=>{if(newTexture)return status('Conclua ou cancele o cadastro da textura antes de publicar.');if(!confirm('Publicar o rascunho para todos os visitantes?'))return;try{await api('/api/admin/publish',d);savedSnapshot=JSON.stringify(d);status('Site publicado com sucesso.')}catch(e){status(e.message)}};
 $('discard').onclick=async()=>{
  if(!confirm('Descartar todas as alterações não publicadas e voltar à versão publicada? Novas texturas já salvas continuarão na biblioteca. Alterações não salvas serão perdidas.'))return;
- const workspace=$('workspace'),view=$('view-site');
- workspace.inert=true;view.inert=true;
+ const workspace=$('workspace'),header=document.querySelector('.admin-head');
+ workspace.inert=true;header.inert=true;
  try{
   d=await api('/api/admin/discard',{});
   savedSnapshot=JSON.stringify(d);newTexture=null;selectedTexture=null;
   current=null;dashboard();draw();window.scrollTo(0,0);
   status('Rascunho descartado. A versão publicada foi restaurada e o site público não mudou.');
- }catch(e){status(e.message)}finally{workspace.inert=false;view.inert=false}
+ }catch(e){status(e.message)}finally{workspace.inert=false;header.inert=false}
 };
 $('logout').onclick=async()=>{try{await api('/api/admin/logout',{});location.reload()}catch(e){status(e.message)}};
-function dashboard(){const host=$('dashboard');host.replaceChildren();for(const [key,icon,title,desc] of [['theme','◈','Identidade visual','Temas, cores, logo e fundo'],['presentation','✎','Apresentação','Título, introdução e informações'],['sections','☷','Seções e botões','Organize conteúdos e links'],['gallery','▧','Galeria de fotos','Memórias e fotos da turma'],['sponsors','◇','Patrocinadores','Logos, convite e contato pelo WhatsApp'],['draft','◉','Ver rascunho','Visualize o site inteiro antes de publicar']]){const b=btn(host,'',async()=>{if(key==='draft'){try{await api('/api/admin/save',d);savedSnapshot=JSON.stringify(d);location.href='/admin/preview'}catch(e){status(e.message)}return}current=key;draw();window.scrollTo(0,0)},'dashboard-card');b.append(el('span','dashboard-icon',icon),el('strong','',title),el('span','hint',desc))}}
+function dashboard(){const host=$('dashboard');host.replaceChildren(el('h2','dashboard-heading','Gerenciamento do site'));for(const [key,icon,title,desc] of [['theme','◈','Identidade visual','Temas, cores, logo e fundo'],['presentation','✎','Apresentação','Título, introdução e informações'],['sections','☷','Seções e botões','Organize conteúdos e links'],['gallery','▧','Galeria de fotos','Memórias e fotos da turma'],['sponsors','◇','Patrocinadores','Logos, convite e contato pelo WhatsApp'],['draft','◉','Ver rascunho','Visualize o site inteiro antes de publicar']]){const b=btn(host,'',async()=>{if(key==='draft'){try{await api('/api/admin/save',d);savedSnapshot=JSON.stringify(d);location.href='/admin/preview'}catch(e){status(e.message)}return}current=key;draw();window.scrollTo(0,0)},'dashboard-card');b.append(el('span','dashboard-icon',icon),el('strong','',title),el('span','hint',desc),el('span','dashboard-cta',key==='draft'?'Visualizar rascunho →':'Gerenciar →'))}}
 const galleryYearOptions=galleryYears.map(y=>[y,y]);
 const galleryDayOptions=galleryDays.map(([key,name],i)=>[key,`${i+1}º dia — ${name}`]);
 let galleryFilter={year:'',day:''},galleryNew={year:'',day:'',caption:''};
 function drawGallery(c){
   c.gallery??=[];
-  const add=card('04 / Adicionar foto');add.append(el('p','hint','Classifique cada foto pelo ano e pelo dia da gincana. As fotos são compartilhadas entre todos os temas visuais. Use apenas imagens autorizadas.'));
+  const add=card('04 / Adicionar foto');add.append(el('p','hint','Escolha o ano da foto. O dia da gincana é opcional: use Outros momentos para aulas, apresentações, medalhas e demais memórias. As fotos são compartilhadas entre todos os temas visuais. Use apenas imagens autorizadas.'));
   const fields=el('div','field-grid');add.append(fields);
-  const year=field(fields,'Ano da gincana',galleryNew,'year','select',[['','Selecione o ano'],...galleryYearOptions]);
-  const day=field(fields,'Dia da gincana',galleryNew,'day','select',[['','Selecione o dia'],...galleryDayOptions]);
+  const year=field(fields,'Ano da foto',galleryNew,'year','select',[['','Selecione o ano'],...galleryYearOptions]);
+  field(fields,'Categoria (dia da gincana opcional)',galleryNew,'day','select',[['','Outros momentos'],...galleryDayOptions]);
   field(add,'Legenda (opcional)',galleryNew,'caption').maxLength=200;
   const upload=uploadField(add,'Adicionar foto',500000,image=>{
     if(c.gallery.length>=32)return status('Limite de 32 fotos.');
-    if(!galleryYears.includes(galleryNew.year)||!galleryDays.some(([key])=>key===galleryNew.day))return status('Selecione o ano e o dia antes de adicionar a foto.');
+    if(!galleryYears.includes(galleryNew.year))return status('Selecione o ano antes de adicionar a foto.');
     c.gallery.push({image,...galleryNew});
     if(galleryFilter.year&&galleryFilter.year!==galleryNew.year)galleryFilter.year=galleryNew.year;
-    if(galleryFilter.day&&galleryFilter.day!==galleryNew.day)galleryFilter.day=galleryNew.day;
+    if(galleryFilter.day&&galleryFilter.day!==galleryCategory(galleryNew.day))galleryFilter.day=galleryCategory(galleryNew.day);
     galleryNew={...galleryNew,caption:''};draw();status('Foto adicionada ao rascunho.');
   });
-  function updateUpload(){upload.disabled=c.gallery.length>=32||!galleryNew.year||!galleryNew.day}
-  year.addEventListener('change',updateUpload);day.addEventListener('change',updateUpload);updateUpload();
-  add.append(el('p','hint',`${c.gallery.length} de 32 fotos cadastradas · até 500 KB por foto. Escolha o ano e o dia para liberar o upload.`));
+  function updateUpload(){upload.disabled=c.gallery.length>=32||!galleryYears.includes(galleryNew.year)}
+  year.addEventListener('change',updateUpload);updateUpload();
+  add.append(el('p','hint',`${c.gallery.length} de 32 fotos cadastradas · até 500 KB por foto. Escolha o ano para liberar o upload. O dia da gincana é opcional.`));
   const g=card('Fotos cadastradas');const filters=el('div','field-grid gallery-admin-filters');g.append(filters);
   field(filters,'Filtrar por ano',galleryFilter,'year','select',[['','Todos os anos'],...galleryYearOptions]).addEventListener('change',draw);
-  field(filters,'Filtrar por dia',galleryFilter,'day','select',[['','Todos os dias'],...galleryDayOptions]).addEventListener('change',draw);
+  field(filters,'Filtrar por categoria',galleryFilter,'day','select',[['','Todos os momentos'],...galleryDayOptions,['outros','Outros momentos']]).addEventListener('change',draw);
   const visible=filterGallery(c.gallery,galleryFilter.year,galleryFilter.day);
-  g.append(el('p','hint',`${visible.length} de ${c.gallery.length} fotos exibidas. Fotos antigas sem classificação aparecem em Todos os anos / Todos os dias; você pode classificá-las abaixo.`));
+  g.append(el('p','hint',`${visible.length} de ${c.gallery.length} fotos exibidas. Fotos sem dia da gincana aparecem em Outros momentos; fotos antigas sem ano podem ser classificadas abaixo.`));
   const list=el('div','gallery-editor');g.append(list);
   if(!visible.length)list.append(el('p','gallery-admin-empty','Nenhuma foto encontrada para esses filtros.'));
   for(const photo of visible){
     const i=c.gallery.indexOf(photo),item=el('div','section-editor section-block');const heading=el('div','section-heading');heading.append(el('h3','',photo.year||'Ano não definido'),el('span','section-heading-name',galleryDayName(photo.day)));item.append(heading);
     const im=el('img','gallery-thumb');im.src=photo.image;im.alt=photo.caption||'Foto da turma';item.append(im);
     field(item,'Legenda',photo,'caption').maxLength=200;
-    field(item,'Ano da gincana',photo,'year','select',[['','Ano não definido'],...galleryYearOptions]).addEventListener('change',draw);
-    field(item,'Dia da gincana',photo,'day','select',[['','Dia não definido'],...galleryDayOptions]).addEventListener('change',draw);
+    field(item,'Ano da foto',photo,'year','select',[['','Ano não definido'],...galleryYearOptions]).addEventListener('change',draw);
+    field(item,'Categoria (dia da gincana opcional)',photo,'day','select',[['','Outros momentos'],...galleryDayOptions]).addEventListener('change',draw);
     uploadField(item,'Substituir foto',500000,image=>{photo.image=image;draw();status('Foto atualizada no rascunho.')});
     const actions=el('div','editor-actions');item.append(actions);
-    const peers=c.gallery.map((p,j)=>({p,j})).filter(({p})=>(p.year||'')===(photo.year||'')&&(p.day||'')===(photo.day||''));const pos=peers.findIndex(({j})=>j===i);
+    const peers=c.gallery.map((p,j)=>({p,j})).filter(({p})=>(p.year||'')===(photo.year||'')&&galleryCategory(p.day)===galleryCategory(photo.day));const pos=peers.findIndex(({j})=>j===i);
     function move(offset){const other=peers[pos+offset];if(other){[c.gallery[i],c.gallery[other.j]]=[c.gallery[other.j],photo];draw()}}
     btn(actions,'↑ Subir',()=>move(-1)).disabled=pos===0;
     btn(actions,'↓ Descer',()=>move(1)).disabled=pos===peers.length-1;

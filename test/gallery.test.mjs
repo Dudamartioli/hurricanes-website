@@ -13,3 +13,13 @@ test('filtros combinados, ordenação dos dias e fotos antigas',()=>{
  assert.deepEqual(filterGallery(photos,'2027'),[]);
  assert.equal(photos[0].caption,'A');
 });
+
+test('Outros momentos aceita fotos sem dia e combina com ano',()=>{
+ const photos=[{year:'2025',day:'',caption:'Aula'},{year:'2026',caption:'Medalhas'},{year:'2025',day:'cultural',caption:'Gincana'},{year:'2025',caption:'Apresentação'},{caption:'Antiga'}];
+ const names=xs=>xs.map(p=>p.caption);
+ assert.deepEqual(names(filterGallery(photos,'2025','outros')),['Aula','Apresentação']);
+ assert.deepEqual(names(filterGallery(photos,'','outros')),['Aula','Apresentação','Medalhas','Antiga']);
+ assert.deepEqual(names(filterGallery(photos,'2025')),['Gincana','Aula','Apresentação']);
+ assert.deepEqual(names(filterGallery(photos,'','cultural')),['Gincana']);
+ assert.deepEqual(filterGallery(photos,'2028','outros'),[]);
+});
