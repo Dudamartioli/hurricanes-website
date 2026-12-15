@@ -42,8 +42,10 @@ export const getPublished = () => db.published;
 
 export function saveDraft(draft, publish = false) {
   const job = queue.then(async () => {
-    if ((db.draft.textures ?? []).some(old => !(draft.textures ?? []).some(t => t.id === old.id && (!old.image || t.image)))) {
-      throw Object.assign(new Error('As texturas cadastradas devem permanecer na biblioteca.'), {status:409});
+    // Custom entries can be removed from the draft. Theme references are validated
+    // before saving; original patterns live in CSS, not in the custom library.
+    if ((db.draft.textures ?? []).some(old => old.image && (draft.textures ?? []).some(t => t.id === old.id && !t.image))) {
+      throw Object.assign(new Error('Substitua a imagem ou exclua a textura personalizada inteira.'), {status:409});
     }
     const next = { draft, published: publish ? structuredClone(draft) : db.published };
     await writeFile(dbfile + '.tmp', JSON.stringify(next), { mode: 0o600 });

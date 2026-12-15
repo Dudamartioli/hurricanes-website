@@ -35,7 +35,7 @@ const builtinTextures=[['web','Teias abstratas (Aranha)'],['air','Linhas de avia
 let selectedTexture=null, newTexture=null;
 function textureOptions(){return [...builtinTextures,...d.textures.filter(x=>x.image).map(x=>[x.id,x.name])]}
 function drawTextures(t){
- const panel=card('02 / Texturas decorativas');panel.append(el('p','hint','Selecione uma textura na tabela para visualizar ou editar. As texturas originais são protegidas. As cadastradas permanecem na biblioteca mesmo quando não estão em uso.'));
+ const panel=card('02 / Texturas decorativas');panel.append(el('p','hint','Selecione uma textura na tabela para visualizar ou editar. As texturas originais são protegidas. As personalizadas permanecem na biblioteca até você excluí-las. Para excluir, retire a textura de todos os temas.'));
  const list=el('div','texture-list texture-library');panel.append(list);
  const editor=el('div','texture-editor texture-detail');list.append(editor);
  const tableBox=el('div','texture-table-box');list.append(tableBox);
@@ -58,7 +58,18 @@ function drawTextures(t){
  for(const [label,key,min,max] of [['Tamanho do padrão','size',80,600],['Opacidade da textura (%)','opacity',0,100]]){const slider=field(details,label,texture,key,'range');slider.min=min;slider.max=max;slider.value=texture[key];const out=el('span','hint',String(texture[key])+(key==='size'?' px':'%'));slider.parentElement.append(out);slider.addEventListener('input',()=>{out.textContent=String(texture[key])+(key==='size'?' px':'%');update()})}}
  const actions=el('div','editor-actions');editor.append(actions);
  if(creating){btn(actions,'Cadastrar textura',()=>{if(!texture.name.trim()||!texture.image)return status('Informe o nome e escolha uma imagem para cadastrar.');if(d.textures.length>=8)return status('Limite de 8 texturas personalizadas.');d.textures.push(texture);newTexture=null;selectedTexture=texture.id;draw();status('Textura cadastrada no rascunho. Salve para manter as alterações.')},'action');btn(actions,'Cancelar cadastro',()=>{newTexture=null;selectedTexture=t.effect;draw()})}
- else{const use=btn(actions,t.effect===texture.id?'Em uso neste tema':'Usar neste tema',()=>{if(!builtin&&!texture.image)return status('Adicione uma imagem antes de usar a textura.');t.effect=texture.id;draw();status('Textura selecionada no rascunho.')},'action');use.disabled=t.effect===texture.id; if(!builtin)actions.append(el('span','hint','As edições são incluídas ao salvar o rascunho.'))}
+ else{const use=btn(actions,t.effect===texture.id?'Em uso neste tema':'Usar neste tema',()=>{if(!builtin&&!texture.image)return status('Adicione uma imagem antes de usar a textura.');t.effect=texture.id;draw();status('Textura selecionada no rascunho.')},'action');use.disabled=t.effect===texture.id; if(!builtin){
+ const linked=d.themes.filter(theme=>theme.effect===texture.id);
+ const remove=btn(actions,'Excluir textura',async()=>{
+  if(d.themes.some(theme=>theme.effect===texture.id))return status('Troque a textura nos temas que a utilizam antes de excluir.');
+  if(!await confirmAction('Excluir textura?','A textura “'+texture.name+'” será removida da biblioteca do rascunho. O site publicado continuará intacto até uma nova publicação.','Excluir textura'))return;
+  if(d.themes.some(theme=>theme.effect===texture.id))return status('Troque a textura nos temas que a utilizam antes de excluir.');
+  d.textures=d.textures.filter(x=>x.id!==texture.id);selectedTexture=t.effect;draw();status('Textura excluída do rascunho. Salve ou publique para persistir.');
+ },'danger-button');
+ remove.disabled=linked.length>0;
+ if(linked.length)actions.append(el('p','hint','Em uso nos temas: '+linked.map(theme=>theme.name+' — '+theme.year).join(', ')+'. Troque a textura nesses temas para liberar a exclusão.'));
+ actions.append(el('span','hint','As edições são incluídas ao salvar o rascunho.'));
+ }}
 }
 function drawSocial(c){
  const social=c.social??={instagram:true,youtube:false,whatsapp:false,youtubeUrl:'',whatsappUrl:''};
@@ -74,9 +85,72 @@ function drawSocial(c){
  }
 }
 function draw(){const host=$('editor');host.replaceChildren();$('dashboard').hidden=!!current;$('module').hidden=!current;$('admin-welcome').hidden=!!current;if(!current)return;const c=d.content,t=d.themes.find(x=>x.id===d.activeTheme);if(current==='theme'){const theme=card('01 / Identidade visual');const l=el('label','','Tema ativo no rascunho'),select=el('select');d.themes.forEach(x=>{const o=el('option','',x.name+' — '+x.year);o.value=x.id;select.append(o)});select.value=d.activeTheme;select.onchange=()=>{d.activeTheme=select.value;draw()};l.append(select);theme.append(l);const controls=el('div','editor-actions');theme.append(controls);btn(controls,'+ Novo tema',()=>{if(d.themes.length>=8)return status('Limite de 8 temas.');const n={...t,id:crypto.randomUUID(),name:'Novo tema',year:String(new Date().getFullYear()+1),label:'NOVA ERA',logo:'',image:''};d.themes.push(n);d.activeTheme=n.id;draw()});btn(controls,'Excluir tema',async()=>{if(d.themes.length===1)return status('Mantenha pelo menos um tema.');if(!await confirmAction('Excluir tema?','Este tema será removido do rascunho. O site publicado não será alterado até uma nova publicação.','Excluir tema'))return;d.themes=d.themes.filter(x=>x.id!==t.id);d.activeTheme=d.themes[0].id;draw()});field(theme,'Nome do tema',t,'name');field(theme,'Ano',t,'year');field(theme,'Legenda de edição',t,'label');const colors=el('div','field-grid');theme.append(colors);field(colors,'Destaque',t,'primary','color');field(colors,'Fundo',t,'background','color');field(colors,'Texto',t,'text','color');field(theme,'Fonte',t,'font','select',[['modern','Moderna'],['classic','Clássica'],['mono','Monoespaçada']]);const textureSelect=field(theme,'Textura decorativa',t,'effect','select',textureOptions());textureSelect.id='texture-select';textureSelect.addEventListener('change',()=>{if(!newTexture){selectedTexture=t.effect;draw()}});btn(theme,'Gerenciar texturas decorativas ↓',()=>document.querySelector('.texture-list').parentElement.scrollIntoView({behavior:'smooth',block:'start'}),'texture-jump');field(theme,'Intensidade da iluminação',t,'glow','range');field(theme,'Transparência: intensidade do vidro',t,'opacity','range');fileField(theme,'Logo ou foto da turma (até 1 MB)',t,'logo');fileField(theme,'Imagem de fundo integrada (até 1 MB)',t,'image');theme.append(el('p','hint','Use apenas imagens que vocês têm autorização para publicar. Os temas preservam a aparência; os textos são compartilhados.'));drawSocial(c);drawTextures(t);}
- if(current==='presentation'){const main=card('02 / Apresentação');[['Título','title'],['Subtítulo','subtitle'],['Introdução','intro','textarea'],['Instituição / campus','campus'],['Aviso (deixe vazio para ocultar)','notice','textarea']].forEach(([label,key,type])=>field(main,label,c,key,type));const check=el('label','check');const toggle=el('input');toggle.type='checkbox';toggle.checked=c.showNextEvent!==false;toggle.onchange=()=>{c.showNextEvent=toggle.checked;refresh()};check.append(toggle,document.createTextNode(' Exibir próximo evento na página inicial'));main.append(check);c.share??={title:'',description:'',image:''};const share=card('03 / Prévia de compartilhamento');share.append(el('p','hint','Personalize como o link aparece no WhatsApp e em outras redes. Campos vazios usam os dados publicados da apresentação e a logo do tema (ou uma imagem padrão).'));field(share,'Título do compartilhamento',c.share,'title').maxLength=150;field(share,'Descrição do compartilhamento',c.share,'description','textarea').maxLength=500;fileField(share,'Imagem de compartilhamento (ideal: 1200 × 630 px)',c.share,'image');}if(current==='sections'){const sections=card('03 / Seções e botões');sections.append(el('p','hint','Adicione quantos botões precisar em cada seção. Eles só aparecem no site quando têm texto e um endereço HTTPS. Desative campanhas encerradas ou altere o aviso.'));
- c.sections.forEach((s,index)=>{const item=el('div','section-editor section-block');const heading=el('div','section-heading');const title=el('h3','','Seção '+String(index+1).padStart(2,'0'));const sectionName=el('span','section-heading-name',s.title||'Sem título');heading.append(title,sectionName);item.append(heading);const check=el('label','check');const input=el('input');input.type='checkbox';input.checked=s.visible;input.onchange=()=>{s.visible=input.checked;refresh()};check.append(input,document.createTextNode(' Visível no site'));item.append(check);const titleField=field(item,'Título',s,'title');titleField.addEventListener('input',()=>{sectionName.textContent=s.title||'Sem título'});field(item,'Texto',s,'body','textarea');field(item,'Ícone',s,'icon','select',[['users','Pessoas'],['heart','Coração'],['gift','Doação'],['target','Alvo'],['star','Estrela'],['link','Link']]);const links=el('div','button-editor-list');item.append(links);links.append(el('h4','','Botões da seção'));s.buttons ??= (s.button||s.url ? [{text:s.button||'',url:s.url||''}] : []);delete s.button;delete s.url;
- const drawButtons=()=>{links.replaceChildren(el('h4','','Botões da seção'));s.buttons.forEach((b,i)=>{const group=el('div','button-editor');const head=el('div','button-editor-head');head.append(el('span','','Botão '+(i+1)));btn(head,'Remover botão',()=>{s.buttons.splice(i,1);drawButtons();refresh()});group.append(head);field(group,'Texto do botão',b,'text');field(group,'Endereço do botão (HTTPS)',b,'url');links.append(group)});btn(links,'+ Adicionar botão',()=>{s.buttons.push({text:'',url:''});drawButtons();refresh();links.querySelector('.button-editor:last-of-type input')?.focus()},'add-button')};drawButtons();const actions=el('div','editor-actions');item.append(actions);btn(actions,'↑ Subir',()=>{if(index>0){[c.sections[index-1],c.sections[index]]=[s,c.sections[index-1]];draw()}});btn(actions,'↓ Descer',()=>{if(index<c.sections.length-1){[c.sections[index+1],c.sections[index]]=[s,c.sections[index+1]];draw()}});btn(actions,'Excluir',async()=>{if(await confirmAction('Excluir seção?','A seção e seus botões serão removidos do rascunho. O site publicado permanecerá intacto.','Excluir seção')){c.sections.splice(index,1);draw()}});sections.append(item)});btn(sections,'+ Adicionar seção',()=>{if(c.sections.length>=30)return status('Limite de 30 seções.');c.sections.push({id:crypto.randomUUID(),icon:'star',title:'Nova seção',body:'',buttons:[],visible:true});draw()});}if(current==='gallery')drawGallery(c);if(current==='sponsors')drawSponsors(c);if(current==='agenda')drawAgenda(c);refresh()}
+ if(current==='presentation'){const main=card('02 / Apresentação');[['Título','title'],['Subtítulo','subtitle'],['Introdução','intro','textarea'],['Instituição / campus','campus'],['Aviso (deixe vazio para ocultar)','notice','textarea']].forEach(([label,key,type])=>field(main,label,c,key,type));const check=el('label','check');const toggle=el('input');toggle.type='checkbox';toggle.checked=c.showNextEvent!==false;toggle.onchange=()=>{c.showNextEvent=toggle.checked;refresh()};check.append(toggle,document.createTextNode(' Exibir próximo evento na página inicial'));main.append(check);c.share??={title:'',description:'',image:''};const share=card('03 / Prévia de compartilhamento');share.append(el('p','hint','Personalize como o link aparece no WhatsApp e em outras redes. Campos vazios usam os dados publicados da apresentação e a logo do tema (ou uma imagem padrão).'));field(share,'Título do compartilhamento',c.share,'title').maxLength=150;field(share,'Descrição do compartilhamento',c.share,'description','textarea').maxLength=500;fileField(share,'Imagem de compartilhamento (ideal: 1200 × 630 px)',c.share,'image');}if(current==='sections')drawSections(c);if(current==='gallery')drawGallery(c);if(current==='sponsors')drawSponsors(c);if(current==='agenda')drawAgenda(c);refresh()}
+// Biblioteca de seções: a ordem da tabela é a ordem de exibição no site.
+let selectedSectionId=null, editingSection=false;
+function drawSections(c){
+ const panel=card('03 / Seções e botões');
+ const heading=el('div','sections-library-heading');
+ heading.append(el('p','hint','Selecione uma seção na tabela para consultar seus textos e botões abaixo. As alterações só ficam públicas após publicar.'));
+ const add=btn(heading,'+ Adicionar seção',()=>{
+  if(c.sections.length>=30)return status('Limite de 30 seções.');
+  const section={id:crypto.randomUUID(),icon:'star',title:'Nova seção',body:'',buttons:[],visible:true};
+  c.sections.push(section);select(section,true);status('Seção adicionada ao rascunho.');
+  detail.querySelector('input[type=text]')?.focus({preventScroll:true});
+ },'action');panel.append(heading);
+ const wrap=el('div','agenda-table-wrap sections-table-wrap'),table=el('table','agenda-table sections-table'),head=el('thead'),hr=el('tr');
+ for(const label of ['Ordem','Seção','Visibilidade','Botões','Ações']){const th=el('th','',label);th.scope='col';hr.append(th)}
+ head.append(hr);const tbody=el('tbody');table.append(head,tbody);wrap.append(table);panel.append(wrap);
+ const detail=el('section','sections-detail');panel.append(detail);
+ const icons=[['users','Pessoas'],['heart','Coração'],['gift','Doação'],['target','Alvo'],['star','Estrela'],['link','Link']];
+ for(const section of c.sections){section.buttons??=(section.button||section.url?[{text:section.button||'',url:section.url||''}]:[]);delete section.button;delete section.url;}
+ if(!c.sections.some(s=>s.id===selectedSectionId)){selectedSectionId=null;editingSection=false;}
+ function select(section,edit=false){selectedSectionId=section.id;editingSection=edit;renderRows();renderDetail();detail.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
+ async function remove(section){
+  if(!await confirmAction('Excluir seção?','A seção e seus botões serão removidos do rascunho. O site publicado permanecerá intacto.','Excluir seção'))return;
+  const i=c.sections.indexOf(section);if(i<0)return;c.sections.splice(i,1);if(selectedSectionId===section.id){selectedSectionId=null;editingSection=false;}renderRows();renderDetail();refresh();status('Seção removida do rascunho.');
+ }
+ function renderRows(){
+  tbody.replaceChildren();add.disabled=c.sections.length>=30;
+  if(!c.sections.length){const row=el('tr'),cell=el('td','sections-empty','Nenhuma seção cadastrada.');cell.colSpan=5;row.append(cell);tbody.append(row);return;}
+  c.sections.forEach((section,index)=>{
+   const active=section.id===selectedSectionId,row=el('tr',active?'is-selected':'');
+   const name=el('td','sections-row-name'),choose=btn(name,section.title.trim()||'Sem título',()=>select(section),'sections-row-select');choose.setAttribute('aria-pressed',String(active));
+   const visibility=el('td');visibility.append(el('span',section.visible?'sections-state is-visible':'sections-state',section.visible?'Visível':'Oculta'));
+   const actions=el('td','agenda-row-actions sections-row-actions');btn(actions,'Alterar',()=>select(section,true));btn(actions,'Excluir',()=>remove(section),'danger-button');
+   row.append(el('td','',String(index+1).padStart(2,'0')),name,visibility,el('td','',String(section.buttons.length)),actions);
+   row.addEventListener('click',e=>{if(!e.target.closest('button'))select(section)});tbody.append(row);
+  });
+ }
+ function renderDetail(){
+  detail.replaceChildren();const section=c.sections.find(s=>s.id===selectedSectionId);detail.hidden=!section;if(!section)return;
+  const index=c.sections.indexOf(section);const heading=el('div','sections-detail-heading');const title=el('h3','',`${editingSection?'Alterar seção':'Dados da seção'} ${String(index+1).padStart(2,'0')} — ${section.title.trim()||'Sem título'}`);heading.append(title);btn(heading,'Fechar',()=>{selectedSectionId=null;editingSection=false;renderRows();renderDetail()});detail.append(heading);
+  const content=el('div','sections-detail-content');detail.append(content);
+  if(!editingSection){
+   content.append(el('p','hint',`${section.visible?'Visível no site':'Oculta no site'} · Ícone: ${icons.find(([key])=>key===section.icon)?.[1]||section.icon}`));
+   content.append(el('p','sections-body-preview',section.body||'Sem texto cadastrado.'));
+   const links=el('div','sections-links-preview');links.append(el('h4','','Botões da seção'));
+   if(!section.buttons.length)links.append(el('p','hint','Nenhum botão cadastrado.'));
+   section.buttons.forEach((b,i)=>{const item=el('div','sections-link-preview');item.append(el('strong','',b.text||`Botão ${i+1} sem texto`),el('span','hint',b.url||'Sem endereço'));links.append(item)});
+   content.append(links);btn(content,'Alterar seção',()=>select(section,true),'action sections-edit-button');return;
+  }
+  const check=el('label','check sections-visible-check'),toggle=el('input');toggle.type='checkbox';toggle.checked=section.visible;toggle.onchange=()=>{section.visible=toggle.checked;renderRows();refresh()};check.append(toggle,document.createTextNode(' Visível no site'));content.append(check);
+  const titleField=field(content,'Título',section,'title');titleField.maxLength=200;titleField.addEventListener('input',()=>{title.textContent=`Alterar seção ${String(c.sections.indexOf(section)+1).padStart(2,'0')} — ${section.title.trim()||'Sem título'}`;renderRows()});
+  field(content,'Texto',section,'body','textarea').maxLength=5000;field(content,'Ícone',section,'icon','select',icons);
+  const links=el('div','button-editor-list sections-button-list');content.append(links);
+  function drawButtons(){
+   links.replaceChildren(el('h4','','Botões da seção'));
+   if(!section.buttons.length)links.append(el('p','hint','Nenhum botão cadastrado.'));
+   section.buttons.forEach((b,i)=>{const group=el('div','button-editor'),head=el('div','button-editor-head');head.append(el('span','','Botão '+(i+1)));btn(head,'Remover botão',()=>{section.buttons.splice(i,1);drawButtons();renderRows();refresh()});group.append(head);field(group,'Texto do botão',b,'text').maxLength=120;field(group,'Endereço do botão (HTTPS)',b,'url');links.append(group)});
+   btn(links,'+ Adicionar botão',()=>{section.buttons.push({text:'',url:''});drawButtons();renderRows();refresh();links.querySelector('.button-editor:last-of-type input')?.focus()},'add-button');
+  }
+  drawButtons();const actions=el('div','editor-actions sections-detail-actions');content.append(actions);
+  function move(offset){const i=c.sections.indexOf(section),j=i+offset;if(j<0||j>=c.sections.length)return;[c.sections[i],c.sections[j]]=[c.sections[j],c.sections[i]];renderRows();renderDetail();refresh();}
+  btn(actions,'↑ Subir',()=>move(-1)).disabled=index===0;btn(actions,'↓ Descer',()=>move(1)).disabled=index===c.sections.length-1;
+  btn(actions,'Concluir alteração',()=>{editingSection=false;renderRows();renderDetail();status('Seção atualizada no rascunho. Salve ou publique para persistir.');},'action');
+ }
+ renderRows();renderDetail();
+}
 function drawAgenda(c){
  c.events??=[];
  const calendar=card('01 / Calendário de eventos');
@@ -106,12 +180,12 @@ $('login-form').onsubmit=async e=>{e.preventDefault();try{const f=new FormData(e
 $('save').onclick=async()=>{if(newTexture)return status('Conclua ou cancele o cadastro da textura antes de salvar.');try{await api('/api/admin/save',d);savedSnapshot=JSON.stringify(d);status('Rascunho salvo. O site público não mudou.')}catch(e){status(e.message)}};
 $('publish').onclick=async()=>{if(newTexture)return status('Conclua ou cancele o cadastro da textura antes de publicar.');if(!await confirmAction('Publicar site?','Todas as alterações do rascunho ficarão disponíveis para os visitantes do site.','Publicar site','publish'))return;try{await api('/api/admin/publish',d);savedSnapshot=JSON.stringify(d);status('Site publicado com sucesso.')}catch(e){status(e.message)}};
 $('discard').onclick=async()=>{
- if(!await confirmAction('Descartar rascunho?','As alterações não publicadas serão descartadas e a versão publicada será restaurada. As texturas já salvas continuarão na biblioteca.','Descartar rascunho'))return;
+ if(!await confirmAction('Descartar rascunho?','As alterações não publicadas serão descartadas e a versão publicada será restaurada. As novas texturas salvas e não excluídas serão preservadas. Texturas presentes na versão publicada serão restauradas.','Descartar rascunho'))return;
  const workspace=$('workspace'),header=document.querySelector('.admin-head');
  workspace.inert=true;header.inert=true;
  try{
   d=await api('/api/admin/discard',{});
-  savedSnapshot=JSON.stringify(d);newTexture=null;selectedTexture=null;
+  savedSnapshot=JSON.stringify(d);newTexture=null;selectedTexture=null;selectedSectionId=null;editingSection=false;
   current=null;dashboard();draw();window.scrollTo(0,0);
   status('Rascunho descartado. A versão publicada foi restaurada e o site público não mudou.');
  }catch(e){status(e.message)}finally{workspace.inert=false;header.inert=false}
@@ -120,19 +194,19 @@ $('logout').onclick=async()=>{try{await api('/api/admin/logout',{});location.rel
 function dashboard(){const host=$('dashboard');host.replaceChildren(el('h2','dashboard-heading','Gerenciamento do site'));for(const [key,icon,title,desc] of [['theme','◈','Identidade visual','Temas, cores, logo e fundo'],['presentation','✎','Apresentação','Título, introdução e informações'],['sections','☷','Seções e botões','Organize conteúdos e links'],['gallery','▧','Galeria de fotos','Memórias e fotos da turma'],['sponsors','◇','Patrocinadores','Logos, convite e contato pelo WhatsApp'],['agenda','▦','Agenda de eventos','Calendário e eventos da turma']]){const b=btn(host,'',()=>{current=key;draw();window.scrollTo(0,0)},'dashboard-card');b.append(el('span','dashboard-icon',icon),el('strong','',title),el('span','hint',desc),el('span','dashboard-cta','Gerenciar →'))}}
 const galleryYearOptions=galleryYears.map(y=>[y,y]);
 const galleryDayOptions=galleryDays.map(([key,name],i)=>[key,`${i+1}º dia — ${name}`]);
-let galleryFilter={year:'',day:''},galleryNew={year:'',day:'',caption:''};
+let galleryFilter={year:'',day:''},galleryNew={year:'',day:'',caption:''},selectedPhoto=null,editingPhoto=false;
 function updateGalleryPreviewSizes(){
   for(const frame of document.querySelectorAll('.gallery-editor-preview')){
-    frame.style.width=`${galleryPhotoWidth(document.documentElement.clientWidth,Number(frame.dataset.photoCount))}px`;
+    frame.style.setProperty('--gallery-preview-width',`${galleryPhotoWidth(document.documentElement.clientWidth,Number(frame.dataset.photoCount))}px`);
   }
 }
 window.addEventListener('resize',updateGalleryPreviewSizes);
 function photoFramingEditor(parent,photo,count){
   const wrapper=el('div','gallery-framing-editor');wrapper.append(el('h4','','Enquadramento da foto'));
   const frame=galleryPhotoFrame(photo);frame.classList.add('gallery-editor-preview');frame.dataset.photoCount=String(count);
-  frame.style.width=`${galleryPhotoWidth(document.documentElement.clientWidth,count)}px`;
+  frame.style.setProperty('--gallery-preview-width',`${galleryPhotoWidth(document.documentElement.clientWidth,count)}px`);
   const image=frame.querySelector('img');image.loading='eager';wrapper.append(frame);
-  wrapper.append(el('p','hint','Prévia 4:3, com o mesmo recorte da galeria pública. A largura acompanha a quantidade de fotos exibidas e o espaço da tela.'));
+  wrapper.append(el('p','hint','Prévia 4:3, com o mesmo recorte do site, ajustada ao espaço disponível.'));
   const controls=el('div','gallery-framing-controls');wrapper.append(controls);
   const sliders=[];
   for(const [key,title,min,max,step] of [['zoom','Zoom da imagem',100,300,5],['x','Posição horizontal (esquerda ↔ direita)',0,100,1],['y','Posição vertical (cima ↔ baixo)',0,100,1]]){
@@ -155,7 +229,7 @@ function drawGallery(c){
   const upload=uploadField(add,'Adicionar foto',500000,image=>{
     if(c.gallery.length>=32)return status('Limite de 32 fotos.');
     if(!galleryYears.includes(galleryNew.year))return status('Selecione o ano antes de adicionar a foto.');
-    c.gallery.push({image,...galleryNew,zoom:100,x:50,y:50});
+    selectedPhoto={image,...galleryNew,zoom:100,x:50,y:50};c.gallery.push(selectedPhoto);editingPhoto=false;
     if(galleryFilter.year&&galleryFilter.year!==galleryNew.year)galleryFilter.year=galleryNew.year;
     if(galleryFilter.day&&galleryFilter.day!==galleryCategory(galleryNew.day))galleryFilter.day=galleryCategory(galleryNew.day);
     galleryNew={...galleryNew,caption:''};draw();status('Foto adicionada ao rascunho.');
@@ -168,22 +242,53 @@ function drawGallery(c){
   field(filters,'Filtrar por categoria',galleryFilter,'day','select',[['','Todos os momentos'],...galleryDayOptions,['outros','Outros momentos']]).addEventListener('change',draw);
   const visible=filterGallery(c.gallery,galleryFilter.year,galleryFilter.day);
   g.append(el('p','hint',`${visible.length} de ${c.gallery.length} fotos exibidas. Fotos sem dia da gincana aparecem em Outros momentos; fotos antigas sem ano podem ser classificadas abaixo.`));
-  const list=el('div','gallery-editor');g.append(list);
-  if(!visible.length)list.append(el('p','gallery-admin-empty','Nenhuma foto encontrada para esses filtros.'));
-  for(const photo of visible){
-    const i=c.gallery.indexOf(photo),item=el('div','section-editor section-block');const heading=el('div','section-heading');heading.append(el('h3','',photo.year||'Ano não definido'),el('span','section-heading-name',galleryDayName(photo.day)));item.append(heading);
-    photoFramingEditor(item,photo,visible.length);
-    field(item,'Legenda',photo,'caption').maxLength=200;
-    field(item,'Ano da foto',photo,'year','select',[['','Ano não definido'],...galleryYearOptions]).addEventListener('change',draw);
-    field(item,'Categoria (dia da gincana opcional)',photo,'day','select',[['','Outros momentos'],...galleryDayOptions]).addEventListener('change',draw);
-    uploadField(item,'Substituir foto',500000,image=>{Object.assign(photo,{image,zoom:100,x:50,y:50});draw();status('Foto atualizada no rascunho.')});
-    const actions=el('div','editor-actions');item.append(actions);
-    const peers=c.gallery.map((p,j)=>({p,j})).filter(({p})=>(p.year||'')===(photo.year||'')&&galleryCategory(p.day)===galleryCategory(photo.day));const pos=peers.findIndex(({j})=>j===i);
-    function move(offset){const other=peers[pos+offset];if(other){[c.gallery[i],c.gallery[other.j]]=[c.gallery[other.j],photo];draw()}}
-    btn(actions,'↑ Subir',()=>move(-1)).disabled=pos===0;
-    btn(actions,'↓ Descer',()=>move(1)).disabled=pos===peers.length-1;
-    btn(actions,'Remover',async()=>{if(await confirmAction('Remover foto?','Esta foto será removida da galeria do rascunho. O site publicado só mudará após a publicação.','Remover foto')){c.gallery.splice(i,1);draw()}},'danger-button');list.append(item);
+  const layout=el('div','gallery-library');g.append(el('p','hint','Clique em uma foto para visualizar a prévia abaixo da tabela ou em Alterar para editar seu enquadramento.'),layout);
+  const list=el('div','gallery-table-panel');const detail=el('section','gallery-detail');layout.append(list,detail);
+  if(!visible.includes(selectedPhoto)){selectedPhoto=null;editingPhoto=false;}
+  const wrap=el('div','agenda-table-wrap gallery-table-wrap');list.append(wrap);
+  const table=el('table','agenda-table gallery-table'),head=el('thead'),hr=el('tr');
+  for(const label of ['Foto / Legenda','Ano','Categoria','Ações']){const th=el('th','',label);th.scope='col';hr.append(th)}head.append(hr);table.append(head);
+  const tbody=el('tbody');table.append(tbody);wrap.append(table);
+  function selectPhoto(photo,edit=false){const wasEditing=editingPhoto;selectedPhoto=photo;editingPhoto=edit;if(wasEditing){draw()}else{renderRows();renderDetail()}document.querySelector('.gallery-detail')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
+  async function removePhoto(photo){
+    if(!await confirmAction('Excluir foto?','A foto será removida da galeria do rascunho. O site publicado só mudará após a publicação.','Excluir foto'))return;
+    const i=c.gallery.indexOf(photo);if(i<0)return;c.gallery.splice(i,1);if(selectedPhoto===photo){selectedPhoto=null;editingPhoto=false;}draw();status('Foto removida do rascunho.');
   }
+  function renderRows(){
+    tbody.replaceChildren();
+    if(!visible.length){const row=el('tr'),cell=el('td','gallery-admin-empty','Nenhuma foto encontrada para esses filtros.');cell.colSpan=4;row.append(cell);tbody.append(row);return;}
+    for(const photo of visible){
+      const row=el('tr',photo===selectedPhoto?'is-selected':'');const name=el('td','gallery-row-name');
+      const choose=btn(name,photo.caption?.trim()||`Foto ${c.gallery.indexOf(photo)+1}`,()=>selectPhoto(photo),'gallery-row-select');choose.setAttribute('aria-pressed',String(photo===selectedPhoto));choose.title=photo.caption||'Visualizar foto';
+      row.append(name,el('td','',photo.year||'Não definido'),el('td','',galleryDayName(photo.day)));
+      const actions=el('td','agenda-row-actions gallery-row-actions');btn(actions,'Alterar',()=>selectPhoto(photo,true));btn(actions,'Excluir',()=>removePhoto(photo),'danger-button');row.append(actions);
+      row.addEventListener('click',e=>{if(!e.target.closest('button'))selectPhoto(photo)});tbody.append(row);
+    }
+  }
+  function renderDetail(){
+    detail.replaceChildren(el('h3','',editingPhoto?'Alterar foto':'Prévia da foto'));
+    const photo=selectedPhoto;
+    detail.hidden=!photo;
+    if(!photo)return;
+    if(!editingPhoto){
+      const frame=galleryPhotoFrame(photo);frame.classList.add('gallery-editor-preview');frame.dataset.photoCount=String(visible.length);frame.style.setProperty('--gallery-preview-width',`${galleryPhotoWidth(document.documentElement.clientWidth,visible.length)}px`);frame.querySelector('img').loading='eager';detail.append(frame);
+      detail.append(el('p','gallery-preview-caption',photo.caption||'Sem legenda'),el('p','hint',`${photo.year||'Ano não definido'} · ${galleryDayName(photo.day)} · Prévia 4:3`));
+      btn(detail,'Alterar foto',()=>selectPhoto(photo,true),'action gallery-detail-edit');return;
+    }
+    photoFramingEditor(detail,photo,visible.length);
+    field(detail,'Legenda',photo,'caption').maxLength=200;
+    field(detail,'Ano da foto',photo,'year','select',[['','Ano não definido'],...galleryYearOptions]);
+    field(detail,'Categoria (dia da gincana opcional)',photo,'day','select',[['','Outros momentos'],...galleryDayOptions]);
+    uploadField(detail,'Substituir foto',500000,image=>{if(!c.gallery.includes(photo))return;Object.assign(photo,{image,zoom:100,x:50,y:50});if(selectedPhoto===photo&&editingPhoto)renderDetail();status('Foto atualizada no rascunho.')});
+    const actions=el('div','editor-actions');detail.append(actions);
+    const peers=()=>c.gallery.filter(p=>(p.year||'')===(photo.year||'')&&galleryCategory(p.day)===galleryCategory(photo.day));
+    function move(offset){const group=peers(),other=group[group.indexOf(photo)+offset];if(other){const i=c.gallery.indexOf(photo),j=c.gallery.indexOf(other);[c.gallery[i],c.gallery[j]]=[other,photo];draw()}}
+    btn(actions,'↑ Subir',()=>move(-1)).disabled=peers().indexOf(photo)===0;
+    btn(actions,'↓ Descer',()=>move(1)).disabled=peers().indexOf(photo)===peers().length-1;
+    btn(actions,'Concluir alteração',()=>{editingPhoto=false;draw();status('Foto atualizada no rascunho. Salve ou publique para persistir.')},'action');
+    detail.append(el('p','hint','As alterações são feitas no rascunho. Use Salvar rascunho ou Publicar site para persistir.'));
+  }
+  renderRows();renderDetail();
 }
 
 function drawSponsors(c){
