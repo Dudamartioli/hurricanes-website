@@ -99,3 +99,57 @@
 .admin-body .admin-wrap #status:empty{display:none}
 @media(max-width:900px){.admin-body .admin-head .toolbar{flex:1 1 100%;justify-content:center}.admin-body .admin-head .admin-head-actions{width:100%;justify-content:center;margin-left:0}}
 @media(max-width:560px){.admin-body .admin-head .toolbar{width:100%;gap:10px}.admin-body .admin-head .toolbar button{flex:1 1 auto;white-space:normal;padding:10px 12px}.admin-body .admin-head .admin-head-actions{flex-wrap:nowrap}}
+
+/* Nos módulos, a navegação ocupa a mesma largura do cartão de boas-vindas. */
+.admin-body .admin-wrap #back{display:flex;width:100%;min-height:56px;margin:0 0 24px;padding:14px 24px;justify-content:center;font-size:16px;border-radius:20px;background:linear-gradient(145deg,#29292b,#19191b);border:1px solid #ffe89a45;color:var(--adm-yellow);box-shadow:inset 0 1px 0 #ffffff0d,var(--adm-shadow)}
+.admin-body .admin-wrap #back:hover{border-color:var(--adm-yellow);box-shadow:inset 0 1px 0 #ffffff12,0 6px 0 #090909,0 12px 20px #0007}
+.admin-body .admin-wrap #back:active{transform:translateY(2px);box-shadow:0 1px 0 #090909}
+@media(max-width:560px){.admin-body .admin-wrap #back{min-height:50px;padding:12px 16px;font-size:14px;border-radius:16px;margin-bottom:18px}}
+
+/* Atalhos de visualização no cabeçalho e logos compactas na administração. */
+.admin-body #view-draft{min-height:46px;padding:12px 20px;font-size:14px;background:linear-gradient(180deg,#2c2c2e,#202022);color:var(--adm-yellow);border-color:#ffe89a55;box-shadow:inset 0 1px 0 #ffffff12,0 4px 0 #090909,0 7px 12px #0005}
+.admin-body #view-draft:hover{border-color:var(--adm-yellow);box-shadow:inset 0 1px 0 #ffffff12,0 6px 0 #090909,0 12px 20px #0007}
+.admin-body #view-draft span{font-size:19px;line-height:1}
+.admin-body .sponsor-editor-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),235px));justify-content:start;gap:14px}
+.admin-body .sponsor-editor-grid .section-block{margin:0;padding:0 12px 14px;min-width:0}
+.admin-body .sponsor-editor-grid .section-heading{margin:0 -12px 12px;padding:10px 12px}
+.admin-body .sponsor-editor-grid .section-heading h3{font-size:13px}
+.admin-body .sponsor-editor-logo{width:108px;height:108px;object-fit:contain;margin:0 auto 12px;padding:8px;border-radius:12px}
+.admin-body .sponsor-editor-grid .editor-actions{gap:6px;flex-wrap:wrap}
+.admin-body .sponsor-editor-grid .editor-actions button{font-size:11px;padding:7px 10px;min-height:34px}
+.admin-body .sponsor-editor-grid .upload-field{padding:8px;font-size:12px;min-width:0}
+.admin-body .sponsor-editor-grid .upload-input{max-width:100%;font-size:11px}
+@media(max-width:1100px){.admin-body .admin-head .toolbar{flex:1 1 100%;justify-content:center}.admin-body .admin-head .admin-head-actions{width:100%;justify-content:center;margin-left:0}}
+@media(max-width:560px){.admin-body .admin-head .admin-head-actions{flex-wrap:wrap}.admin-body #view-site,.admin-body #view-draft,.admin-body #logout{font-size:12px;padding:10px 12px;min-height:42px;white-space:nowrap}.admin-body .sponsor-editor-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}}
+
+/* Um único modelo para os seis controles do cabeçalho. Apenas a cor varia. */
+.admin-body .admin-head :is(#save,#discard,#publish,#logout,#view-site,#view-draft){
+  --head-bg-top:#2c2c2e;--head-bg-bottom:#202022;--head-ink:var(--adm-yellow);--head-border:#ffe89a45;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-sizing:border-box;min-height:44px;height:44px;padding:10px 18px;
+  border:1px solid var(--head-border);border-radius:999px;
+  background:linear-gradient(180deg,var(--head-bg-top),var(--head-bg-bottom));color:var(--head-ink);
+  font:700 13px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;white-space:nowrap;
+  box-shadow:inset 0 1px 0 #ffffff20,0 4px 0 #090909,0 7px 12px #0005;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.admin-body .admin-head :is(#publish,#view-site){--head-bg-top:var(--adm-pale);--head-bg-bottom:var(--adm-yellow);--head-ink:#151515;--head-border:#fff1b5}
+.admin-body .admin-head :is(#view-site,#view-draft) span{font-size:inherit;line-height:1}
+.admin-body .admin-head :is(#save,#discard,#publish,#logout,#view-site,#view-draft):not(:disabled):hover{background:linear-gradient(180deg,var(--head-bg-top),var(--head-bg-bottom));transform:translateY(-3px);border-color:var(--adm-yellow);box-shadow:inset 0 1px 0 #ffffff20,0 6px 0 #090909,0 12px 20px #0007}
+.admin-body .admin-head :is(#save,#discard,#publish,#logout,#view-site,#view-draft):not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #090909}
+.admin-body .admin-head :is(#save,#discard,#publish,#logout,#view-site,#view-draft):disabled{opacity:.52;cursor:not-allowed;box-shadow:none}
+@media(max-width:560px){.admin-body .admin-head :is(#save,#discard,#publish,#logout,#view-site,#view-draft){font-size:12px;padding:10px 12px;flex:1 1 auto}.admin-body .admin-head .toolbar,.admin-body .admin-head .admin-head-actions{flex-wrap:wrap;gap:10px}}
+
+/* Galeria: editor com o mesmo enquadramento do site e controles de ajuste. */
+.admin-body .gallery-editor{grid-template-columns:minmax(0,1fr);gap:18px}
+.admin-body .gallery-framing-editor{display:grid;gap:12px;padding:16px;margin:0 0 18px;background:#111113;border:1px solid #ffe89a33;border-radius:16px;min-width:0}
+.admin-body .gallery-framing-editor h4{margin:0;color:var(--adm-yellow);font-size:16px}
+.admin-body .gallery-editor-preview{max-width:100%;margin:0 auto;border-radius:12px;outline:1px solid #ffe89a40}
+.admin-body .gallery-framing-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.admin-body .gallery-framing-label{min-width:0;margin:0;padding:12px;border:1px solid #ffe89a25;background:#202022;border-radius:12px;display:grid;gap:10px}
+.admin-body .gallery-framing-line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+.admin-body .gallery-framing-line output{color:var(--adm-yellow);font-weight:700}
+.admin-body .gallery-framing-controls input[type=range]{width:100%;min-width:0;margin:0;padding:0;accent-color:var(--adm-bright);cursor:pointer}
+.admin-body .gallery-framing-editor .hint{margin:0}
+.admin-body .gallery-reset-framing{justify-self:center}
+@media(max-width:720px){.admin-body .gallery-framing-controls{grid-template-columns:1fr}.admin-body .gallery-framing-editor{padding:12px}}

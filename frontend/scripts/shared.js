@@ -3,7 +3,7 @@ export const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.cla
 function icon(name){const n=el('span','section-icon');n.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.star}</svg>`;return n}
 function safeLink(url){try{return new URL(url).protocol==='https:'}catch{return false}}
 function socialButton(label,url,kind){const a=el('a','site-button social-button '+kind);a.href=url;a.target='_blank';a.rel='noopener noreferrer';const glyph=el('span','social-icon');glyph.innerHTML=kind==='instagram'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.7a9 9 0 0 1-13 8l-5 1 1.1-4.7A9 9 0 1 1 21 11.7Z"/><path d="M8 8c-.9.8.4 3.6 2.4 5.5s4.7 3 5.6 2l.9-1-2.5-1.6-1 1c-1.8-.8-3-2-3.7-3.7l.8-1-1.5-2.3Z"/></svg>';a.append(glyph,el('span','',label),el('span','social-arrow','↗'));return a}
-function sponsorSection(config){if(!config?.visible)return null;const block=el('section','section sponsors-section');const top=el('div','sponsors-intro');top.append(icon('star'),el('h2','',config.title),el('p','section-body',config.message));if(config.buttonText?.trim()&&safeLink(config.whatsapp))top.append(socialButton(config.buttonText,config.whatsapp,'whatsapp'));block.append(top);if(config.items?.length){const logos=el('div','sponsor-logos');for(const p of config.items){if(!p.image||!p.name)continue;const tile=el('figure','sponsor-logo');const img=el('img');img.src=p.image;img.alt='Logo de '+p.name;img.loading='lazy';tile.append(img,el('figcaption','',p.name));logos.append(tile)}if(logos.children.length)block.append(logos)}return block}
+function sponsorSection(config){if(!config?.visible)return null;const block=el('section','section sponsors-section');const top=el('div','sponsors-intro');top.append(icon('star'),el('h2','',config.title),el('p','section-body',config.message));if(config.buttonText?.trim()&&safeLink(config.whatsapp))top.append(socialButton(config.buttonText,config.whatsapp,'whatsapp'));block.append(top);if(config.items?.length){const logos=el('div','sponsor-logos');for(const p of config.items){if(!p.image)continue;const tile=el('figure','sponsor-logo');const img=el('img');img.src=p.image;img.alt=p.name?.trim()?'Logo de '+p.name:'Logo de patrocinador';img.loading='lazy';tile.append(img);logos.append(tile)}if(logos.children.length)block.append(logos)}return block}
 function mark(){const n=el('span','brand-mark');n.innerHTML='<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 37c5-19 33-28 48-13 11 11 6 26-7 31-10 4-20-2-20-11 0-6 5-10 11-9M71 43C66 62 38 71 23 56 12 45 17 30 30 25c10-4 20 2 20 11 0 6-5 10-11 9"/><path d="m16 16 48 48M64 16 16 64" opacity=".18"/></g><circle cx="40" cy="40" r="3" fill="currentColor"/></svg>';return n}
 // The gallery is historical content, independent of the currently active theme.
 export const galleryYears=['2025','2026','2027','2028'];
@@ -13,6 +13,30 @@ export const galleryDayName=day=>galleryDays.find(([key])=>key===day)?.[1]||'Out
 export function filterGallery(photos,year='',day=''){
   const rank=(list,value)=>{const i=list.indexOf(value);return i<0?list.length:i};
   return photos.filter(p=>(!year||p.year===year)&&(!day||galleryCategory(p.day)===day)).sort((a,b)=>rank(galleryYears,a.year)-rank(galleryYears,b.year)||rank(galleryDays.map(([key])=>key),a.day)-rank(galleryDays.map(([key])=>key),b.day));
+}
+// Keep the visible year filters in sync with the photos in the current version.
+export const availableGalleryYears=photos=>galleryYears.filter(y=>photos.some(p=>p.year===y));
+export function galleryFraming(photo){
+  const bounded=(v,min,max,fallback)=>Number.isInteger(v)?Math.max(min,Math.min(max,v)):fallback;
+  return {zoom:bounded(photo.zoom,100,300,100),x:bounded(photo.x,0,100,50),y:bounded(photo.y,0,100,50)};
+}
+export function applyPhotoFraming(image,photo){
+  const {zoom,x,y}=galleryFraming(photo);
+  image.style.setProperty('--gallery-zoom',String(zoom/100));
+  image.style.setProperty('--gallery-x',`${x}%`);
+  image.style.setProperty('--gallery-y',`${y}%`);
+}
+// Same photo component and crop in the public gallery and admin editor.
+export function galleryPhotoFrame(photo){
+  const frame=el('div','gallery-photo-frame'),image=el('img');
+  image.src=photo.image;image.alt=photo.caption||'Foto da turma';image.loading='lazy';
+  applyPhotoFraming(image,photo);frame.append(image);return frame;
+}
+export function galleryPhotoWidth(viewport,count){
+  const width=Math.max(0,Math.min(viewport,1020)-(viewport<=780?40:72));
+  const gap=viewport<=500?10:14;
+  const columns=viewport<=500?2:Math.max(1,Math.min(count,Math.floor((width+gap)/(200+gap))));
+  return Math.max(0,(width-gap*(columns-1))/columns-2);
 }
 function photoGallery(photos){
   const g=el('section','photo-gallery');g.append(el('h2','','Nossas memórias'),el('p','gallery-description','Reviva a gincana e outros momentos especiais da nossa turma, de todos os anos.'));
@@ -24,11 +48,12 @@ function photoGallery(photos){
     for(const [value,name] of options){const b=el('button','gallery-filter-button',name);b.type='button';b.setAttribute('aria-pressed',String(value===selected));b.onclick=()=>{onSelect(value);render();[...host.querySelectorAll('button')].find(x=>x.textContent===name)?.focus()};buttons.append(b)}host.append(buttons);
   }
   function render(){
-    filterGroup(years,'Ano',[['','Todos os anos'],...galleryYears.map(y=>[y,y])],year,v=>year=v);
+    const availableYears=availableGalleryYears(photos);years.hidden=!availableYears.length;
+    if(availableYears.length)filterGroup(years,'Ano',[['','Todos os anos'],...availableYears.map(y=>[y,y])],year,v=>year=v);
     filterGroup(days,'Categoria',[['','Todos os momentos'],...galleryDays.map(([key,name],i)=>[key,`${i+1} · ${name}`]),['outros','Outros momentos']],day,v=>day=v);
     const visible=filterGallery(photos,year,day);grid.replaceChildren();count.textContent=visible.length===1?'1 foto':`${visible.length} fotos`;
     if(!visible.length){grid.append(el('p','gallery-empty','Ainda não há fotos para esta seleção.'));return}
-    for(const photo of visible){const f=el('figure','photo-card'),im=el('img');im.src=photo.image;im.alt=photo.caption||'Foto da turma';im.loading='lazy';f.append(im);const info=el('figcaption','photo-info');info.append(el('span','photo-category',`${photo.year||'Ano não definido'} · ${galleryDayName(photo.day)}`));if(photo.caption)info.append(el('span','photo-caption',photo.caption));f.append(info);grid.append(f)}
+    for(const photo of visible){const f=el('figure','photo-card');f.append(galleryPhotoFrame(photo));const info=el('figcaption','photo-info');info.append(el('span','photo-category',`${photo.year||'Ano não definido'} · ${galleryDayName(photo.day)}`));if(photo.caption)info.append(el('span','photo-caption',photo.caption));f.append(info);grid.append(f)}
   }
   filters.append(years,days);g.append(filters,count,grid);render();return g;
 }
