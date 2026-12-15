@@ -12,6 +12,7 @@ const files = {
   '/scripts/site.js': 'scripts/site.js',
   '/scripts/admin.js': 'scripts/admin.js',
   '/scripts/shared.js': 'scripts/shared.js',
+  '/scripts/agenda.js': 'scripts/agenda.js',
 };
 const types = {html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8'};
 export async function servePage(req,res,path) {

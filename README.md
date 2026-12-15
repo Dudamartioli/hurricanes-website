@@ -64,3 +64,7 @@ Em **Galeria de fotos**, selecione 2025, 2026, 2027 ou 2028 e, opcionalmente, o 
 
 ### Enquadramento das fotos
 Os visitantes veem apenas os anos com fotos na versão publicada. No painel, os quatro anos continuam disponíveis. Cada foto possui zoom de 100% a 300%, posição horizontal e vertical de 0% a 100% e botão de restaurar o enquadramento. A prévia usa o mesmo recorte 4:3 do site e adapta a largura à seleção de filtros e à tela disponível. A imagem original é preservada; fotos antigas mantêm o recorte central padrão. Ao substituir o arquivo de imagem, o enquadramento volta ao padrão. Salvar, publicar e descartar mantêm seus comportamentos anteriores.
+
+## Agenda de eventos
+
+No painel administrativo, abra **Agenda de eventos**, selecione uma data e cadastre o evento. Use Alterar/Excluir na tabela para editar. Clique em Cadastrar/Alterar evento antes de salvar o rascunho ou publicar. A agenda pública permite navegar entre janeiro de 2025 e dezembro de 2028 e consultar os eventos por dia ou mês. A agenda é independente do tema visual. Limite atual: 200 eventos. Cadastre apenas locais e informações autorizados para divulgação pública.

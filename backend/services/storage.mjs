@@ -16,6 +16,7 @@ try {
 // Preserve existing buttons in old saved drafts and published pages.
 for (const state of [db.draft, db.published]) {
   state.content.gallery ??= [];
+  state.content.events ??= [];
   for (const photo of state.content.gallery) {
     photo.year ??= '';
     photo.day ??= '';
