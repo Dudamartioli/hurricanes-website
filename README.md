@@ -53,3 +53,7 @@ Em Identidade visual, selecione uma linha da tabela para abrir uma única prévi
 ### Descartar rascunho
 
 Na administração, clique em **Descartar rascunho** e confirme para restaurar os conteúdos e temas publicados, sem modificar o site público. Novas texturas já salvas na biblioteca são preservadas; edições de texturas publicadas são revertidas. Alterações locais não salvas são descartadas.
+
+### Patrocinadores e Instagram
+
+Em **Apresentação**, informe o endereço oficial do Instagram para habilitar o botão no topo. Em **Patrocinadores**, ajuste título, convite, texto e URL HTTPS do WhatsApp da turma. Cadastre até 12 logos PNG, JPG ou WebP de até 150 KB, com nome da empresa, e reorganize a lista. O bloco ocupa toda a largura após as seções e a galeria. Links não configurados não aparecem. As alterações seguem o fluxo de rascunho, publicação e descarte. O limite geral de 10 MB por requisição continua vigente. Utilize apenas logos autorizadas e contatos oficiais.

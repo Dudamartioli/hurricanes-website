@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { data } from '../config/env.mjs';
-import { initial } from '../data/initial.mjs';
+import { initial, defaultSponsors } from '../data/initial.mjs';
 
 await mkdir(data, { recursive: true, mode: 0o700 });
 const dbfile = resolve(data, 'site.json');
@@ -16,6 +16,7 @@ try {
 // Preserve existing buttons in old saved drafts and published pages.
 for (const state of [db.draft, db.published]) {
   state.content.gallery ??= [];
+  state.content.sponsors ??= structuredClone(defaultSponsors);
   state.textures ??= [];
   for (const section of state.content.sections) {
     if (!Array.isArray(section.buttons)) {
