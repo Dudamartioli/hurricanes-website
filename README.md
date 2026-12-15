@@ -16,10 +16,6 @@ Da divulgação de campanhas à preservação das memórias de 2025 a 2028.
 ![CMS Próprio](https://img.shields.io/badge/CMS-Pr%C3%B3prio-C82035?style=flat-square)
 ![Dependências externas](https://img.shields.io/badge/Depend%C3%AAncias%20externas-0-780D20?style=flat-square)
 
-![Testes automatizados](https://img.shields.io/badge/Testes%20automatizados-15%2F15-780D20?style=flat-square)
-![Testes manuais](https://img.shields.io/badge/Testes%20manuais-150%2F150-C82035?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Prepara%C3%A7%C3%A3o%20para%20publica%C3%A7%C3%A3o-150507?style=flat-square)
-
 </div>
 
 ---
