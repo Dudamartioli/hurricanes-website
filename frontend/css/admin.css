@@ -156,3 +156,18 @@
 
 /* Agenda administrativa: preto e amarelo-manteiga, sem depender do tema. */
 .admin-body .agenda-section{--agenda-ink:#f5f4ef;--agenda-accent:var(--adm-yellow);--base:#111113;margin:16px 0 0}.admin-body .agenda-section>h2{display:none}.admin-body .agenda-calendar,.admin-body .agenda-details{background:#171719;border-color:#ffe89a30}.admin-body .agenda-section .agenda-day{padding:0;min-width:0;box-shadow:none}.admin-body .agenda-section .agenda-day.has-event{border-color:var(--adm-yellow)}.admin-body .agenda-section .agenda-navigation button{padding:5px;min-width:0}.admin-body .agenda-form{display:grid;gap:12px}.admin-body .agenda-form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.admin-body .agenda-form-row label{min-width:0}.admin-body .agenda-table-wrap{overflow:auto}.admin-body .agenda-table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}.admin-body .agenda-table th{text-align:left;background:#29292b;color:var(--adm-yellow);padding:14px}.admin-body .agenda-table td{padding:12px;border-bottom:1px solid #ffe89a25;overflow-wrap:anywhere}.admin-body .agenda-row-actions{white-space:nowrap}.admin-body .agenda-row-actions button{margin:3px;font-size:12px}@media(max-width:720px){.admin-body .agenda-form-row{grid-template-columns:1fr}}
+
+/* Confirmações do painel: modal nativo acessível, com aparência personalizada. */
+.admin-body .admin-confirm{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid #ffe89a66;border-radius:25px;background:linear-gradient(150deg,#28282a,#171719);color:#f5f4ef;box-shadow:0 7px 0 #070707,0 28px 75px #000b,0 0 38px #ffe89a12;overflow:auto}
+.admin-body .admin-confirm::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.admin-body .admin-confirm[open]{animation:confirm-enter .2s ease-out}
+@keyframes confirm-enter{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.admin-body .confirm-form{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:32px 28px}
+.admin-body .confirm-symbol{display:grid;place-items:center;width:62px;height:62px;border-radius:20px;background:linear-gradient(145deg,#fff3c6,#ffe89a);color:#171717;box-shadow:inset 0 1px 0 #fff9,0 4px 0 #b69a45,0 8px 24px #ffe89a19}
+.admin-body .confirm-symbol svg{width:30px;height:30px}
+.admin-body .admin-confirm h2{color:var(--adm-yellow);font-size:25px;line-height:1.2;margin:5px 0 0;letter-spacing:-.025em}
+.admin-body .admin-confirm p{color:#ceced2;font-size:14px;line-height:1.65;margin:0;overflow-wrap:anywhere}
+.admin-body .confirm-actions{display:flex;gap:12px;width:100%;margin-top:8px}
+.admin-body .admin-confirm .confirm-actions button{flex:1 1 0;min-width:0;min-height:46px;border-radius:999px;white-space:normal;padding:11px 14px}
+@media(max-width:420px){.admin-body .confirm-form{padding:26px 18px}.admin-body .confirm-actions{flex-direction:column-reverse}}
+@media(prefers-reduced-motion:reduce){.admin-body .admin-confirm[open]{animation:none}}

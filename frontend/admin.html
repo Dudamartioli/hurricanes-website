@@ -26,6 +26,19 @@
       <div id="dashboard" class="dashboard-grid"></div>
       <section id="module" hidden><button id="back" type="button">← Voltar à administração</button><div id="editor"></div></section>
     </section>
+    <dialog id="admin-confirm" class="admin-confirm" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+      <form method="dialog" class="confirm-form">
+        <div class="confirm-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path id="confirm-icon-path" d="M12 3 2.8 19h18.4L12 3Z M12 9v4 M12 16h.01"/></svg>
+        </div>
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-description"></p>
+        <div class="confirm-actions">
+          <button type="submit" value="cancel" autofocus>Cancelar</button>
+          <button type="submit" value="confirm" class="action" id="confirm-action">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 </body>
 </html>
