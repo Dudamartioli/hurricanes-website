@@ -1,4 +1,4 @@
-import {el} from './shared.js';
+import {el,galleryYears,galleryDays,galleryDayName,filterGallery} from './shared.js';
 const $=id=>document.getElementById(id);let d, current=null, savedSnapshot="";
 async function api(path,body){const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error||'Não foi possível continuar.');return data}
 function status(msg){$('status').textContent=msg}
@@ -61,7 +61,50 @@ $('discard').onclick=async()=>{
 };
 $('logout').onclick=async()=>{try{await api('/api/admin/logout',{});location.reload()}catch(e){status(e.message)}};
 function dashboard(){const host=$('dashboard');host.replaceChildren();for(const [key,icon,title,desc] of [['theme','◈','Identidade visual','Temas, cores, logo e fundo'],['presentation','✎','Apresentação','Título, introdução e informações'],['sections','☷','Seções e botões','Organize conteúdos e links'],['gallery','▧','Galeria de fotos','Memórias e fotos da turma'],['sponsors','◇','Patrocinadores','Logos, convite e contato pelo WhatsApp'],['draft','◉','Ver rascunho','Visualize o site inteiro antes de publicar']]){const b=btn(host,'',async()=>{if(key==='draft'){try{await api('/api/admin/save',d);savedSnapshot=JSON.stringify(d);location.href='/admin/preview'}catch(e){status(e.message)}return}current=key;draw();window.scrollTo(0,0)},'dashboard-card');b.append(el('span','dashboard-icon',icon),el('strong','',title),el('span','hint',desc))}}
-function drawGallery(c){const g=card('04 / Galeria de fotos');g.append(el('p','hint','Adicione até 8 fotos de até 500 KB cada, com autorização das pessoas retratadas. A galeria só muda no site público ao publicar.'));c.gallery??=[];const list=el('div','gallery-editor');g.append(list);c.gallery.forEach((photo,i)=>{const item=el('div','section-editor');const im=el('img','gallery-thumb');im.src=photo.image;im.alt=photo.caption||'Foto da turma';item.append(im);field(item,'Legenda',photo,'caption');const actions=el('div','editor-actions');item.append(actions);btn(actions,'↑ Subir',()=>{if(i>0){[c.gallery[i-1],c.gallery[i]]=[photo,c.gallery[i-1]];draw()}});btn(actions,'↓ Descer',()=>{if(i<c.gallery.length-1){[c.gallery[i+1],c.gallery[i]]=[photo,c.gallery[i+1]];draw()}});btn(actions,'Remover',()=>{c.gallery.splice(i,1);draw()});list.append(item)});uploadField(g,'Adicionar foto',500000,image=>{if(c.gallery.length>=8)return status('Limite de 8 fotos.');c.gallery.push({image,caption:''});draw();status('Foto adicionada ao rascunho.')})}
+const galleryYearOptions=galleryYears.map(y=>[y,y]);
+const galleryDayOptions=galleryDays.map(([key,name],i)=>[key,`${i+1}º dia — ${name}`]);
+let galleryFilter={year:'',day:''},galleryNew={year:'',day:'',caption:''};
+function drawGallery(c){
+  c.gallery??=[];
+  const add=card('04 / Adicionar foto');add.append(el('p','hint','Classifique cada foto pelo ano e pelo dia da gincana. As fotos são compartilhadas entre todos os temas visuais. Use apenas imagens autorizadas.'));
+  const fields=el('div','field-grid');add.append(fields);
+  const year=field(fields,'Ano da gincana',galleryNew,'year','select',[['','Selecione o ano'],...galleryYearOptions]);
+  const day=field(fields,'Dia da gincana',galleryNew,'day','select',[['','Selecione o dia'],...galleryDayOptions]);
+  field(add,'Legenda (opcional)',galleryNew,'caption').maxLength=200;
+  const upload=uploadField(add,'Adicionar foto',500000,image=>{
+    if(c.gallery.length>=32)return status('Limite de 32 fotos.');
+    if(!galleryYears.includes(galleryNew.year)||!galleryDays.some(([key])=>key===galleryNew.day))return status('Selecione o ano e o dia antes de adicionar a foto.');
+    c.gallery.push({image,...galleryNew});
+    if(galleryFilter.year&&galleryFilter.year!==galleryNew.year)galleryFilter.year=galleryNew.year;
+    if(galleryFilter.day&&galleryFilter.day!==galleryNew.day)galleryFilter.day=galleryNew.day;
+    galleryNew={...galleryNew,caption:''};draw();status('Foto adicionada ao rascunho.');
+  });
+  function updateUpload(){upload.disabled=c.gallery.length>=32||!galleryNew.year||!galleryNew.day}
+  year.addEventListener('change',updateUpload);day.addEventListener('change',updateUpload);updateUpload();
+  add.append(el('p','hint',`${c.gallery.length} de 32 fotos cadastradas · até 500 KB por foto. Escolha o ano e o dia para liberar o upload.`));
+  const g=card('Fotos cadastradas');const filters=el('div','field-grid gallery-admin-filters');g.append(filters);
+  field(filters,'Filtrar por ano',galleryFilter,'year','select',[['','Todos os anos'],...galleryYearOptions]).addEventListener('change',draw);
+  field(filters,'Filtrar por dia',galleryFilter,'day','select',[['','Todos os dias'],...galleryDayOptions]).addEventListener('change',draw);
+  const visible=filterGallery(c.gallery,galleryFilter.year,galleryFilter.day);
+  g.append(el('p','hint',`${visible.length} de ${c.gallery.length} fotos exibidas. Fotos antigas sem classificação aparecem em Todos os anos / Todos os dias; você pode classificá-las abaixo.`));
+  const list=el('div','gallery-editor');g.append(list);
+  if(!visible.length)list.append(el('p','gallery-admin-empty','Nenhuma foto encontrada para esses filtros.'));
+  for(const photo of visible){
+    const i=c.gallery.indexOf(photo),item=el('div','section-editor section-block');const heading=el('div','section-heading');heading.append(el('h3','',photo.year||'Ano não definido'),el('span','section-heading-name',galleryDayName(photo.day)));item.append(heading);
+    const im=el('img','gallery-thumb');im.src=photo.image;im.alt=photo.caption||'Foto da turma';item.append(im);
+    field(item,'Legenda',photo,'caption').maxLength=200;
+    field(item,'Ano da gincana',photo,'year','select',[['','Ano não definido'],...galleryYearOptions]).addEventListener('change',draw);
+    field(item,'Dia da gincana',photo,'day','select',[['','Dia não definido'],...galleryDayOptions]).addEventListener('change',draw);
+    uploadField(item,'Substituir foto',500000,image=>{photo.image=image;draw();status('Foto atualizada no rascunho.')});
+    const actions=el('div','editor-actions');item.append(actions);
+    const peers=c.gallery.map((p,j)=>({p,j})).filter(({p})=>(p.year||'')===(photo.year||'')&&(p.day||'')===(photo.day||''));const pos=peers.findIndex(({j})=>j===i);
+    function move(offset){const other=peers[pos+offset];if(other){[c.gallery[i],c.gallery[other.j]]=[c.gallery[other.j],photo];draw()}}
+    btn(actions,'↑ Subir',()=>move(-1)).disabled=pos===0;
+    btn(actions,'↓ Descer',()=>move(1)).disabled=pos===peers.length-1;
+    btn(actions,'Remover',()=>{if(confirm('Remover esta foto do rascunho?')){c.gallery.splice(i,1);draw()}},'danger-button');list.append(item);
+  }
+}
+
 function drawSponsors(c){
  const config=c.sponsors;
  const panel=card('05 / Patrocinadores');

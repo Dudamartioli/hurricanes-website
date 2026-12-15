@@ -45,7 +45,7 @@ O Node utiliza HTTP nativo, sem Express nesta versão. Não há script SQL porqu
 
 ### Texturas decorativas personalizadas
 
-Em Identidade visual, abra **Gerenciar texturas decorativas**. Cadastre um nome e uma imagem PNG, JPG ou WebP de até 250 KB (PNG transparente recomendado), ajuste o tamanho e a opacidade e escolha **Usar neste tema**. As opções originais continuam disponíveis. É possível cadastrar até oito texturas personalizadas; elas permanecem na biblioteca mesmo quando deixam de ser utilizadas. Salve ou publique como nas outras áreas. O limite geral de 10 MB por requisição continua vigente.
+Em Identidade visual, abra **Gerenciar texturas decorativas**. Cadastre um nome e uma imagem PNG, JPG ou WebP de até 250 KB (PNG transparente recomendado), ajuste o tamanho e a opacidade e escolha **Usar neste tema**. As opções originais continuam disponíveis. É possível cadastrar até oito texturas personalizadas; elas permanecem na biblioteca mesmo quando deixam de ser utilizadas. Salve ou publique como nas outras áreas. O limite geral de 40 MB por requisição continua vigente.
 
 ### Biblioteca de texturas
 Em Identidade visual, selecione uma linha da tabela para abrir uma única prévia grande. Os padrões originais (teias e linhas de aviação) e a opção sem textura são somente leitura. Use Nova textura, preencha nome e imagem, ajuste tamanho e opacidade e confirme o cadastro. A textura fica na biblioteca mesmo quando não é utilizada; não há exclusão. Salve o rascunho para persistir as alterações e publique quando desejar.
@@ -56,4 +56,8 @@ Na administração, clique em **Descartar rascunho** e confirme para restaurar o
 
 ### Patrocinadores e Instagram
 
-Em **Apresentação**, informe o endereço oficial do Instagram para habilitar o botão no topo. Em **Patrocinadores**, ajuste título, convite, texto e URL HTTPS do WhatsApp da turma. Cadastre até 12 logos PNG, JPG ou WebP de até 150 KB, com nome da empresa, e reorganize a lista. O bloco ocupa toda a largura após as seções e a galeria. Links não configurados não aparecem. As alterações seguem o fluxo de rascunho, publicação e descarte. O limite geral de 10 MB por requisição continua vigente. Utilize apenas logos autorizadas e contatos oficiais.
+Em **Apresentação**, informe o endereço oficial do Instagram para habilitar o botão no topo. Em **Patrocinadores**, ajuste título, convite, texto e URL HTTPS do WhatsApp da turma. Cadastre até 12 logos PNG, JPG ou WebP de até 150 KB, com nome da empresa, e reorganize a lista. O bloco ocupa toda a largura após as seções e a galeria. Links não configurados não aparecem. As alterações seguem o fluxo de rascunho, publicação e descarte. O limite geral de 40 MB por requisição continua vigente. Utilize apenas logos autorizadas e contatos oficiais.
+
+### Galeria histórica por ano e dia
+
+Em **Galeria de fotos**, selecione 2025, 2026, 2027 ou 2028 e o dia: Filantrópica, Recreativa, Esportiva ou Cultural. Os filtros públicos e administrativos combinam ano e dia, sem depender do tema visual ativo. A ordem é cronológica por ano e por dia da gincana; dentro da mesma categoria é possível reorganizar as imagens. Fotos anteriores sem classificação continuam disponíveis em Todos os anos / Todos os dias e podem ser classificadas no painel. As alterações seguem o rascunho, a publicação e o descarte. Limite de 32 fotos no total, de até 500 KB cada, e 40 MB por requisição completa; o armazenamento em JSON ainda é provisório.

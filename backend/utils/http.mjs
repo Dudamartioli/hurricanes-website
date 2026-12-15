@@ -8,7 +8,7 @@ export async function body(req) {
   const parts = [];
   for await (const part of req) {
     total += part.length;
-    if (total > 10_000_000) throw Object.assign(new Error('Arquivo ou conteúdo muito grande.'), {status:413});
+    if (total > 40_000_000) throw Object.assign(new Error('Arquivo ou conteúdo muito grande.'), {status:413});
     parts.push(part);
   }
   try { return JSON.parse(Buffer.concat(parts)); }
