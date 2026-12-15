@@ -407,3 +407,9 @@ Desenvolvido por **Maria Eduarda Brito Lucheti Martioli**
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:C82035,50:780D20,100:150507&height=100&section=footer" alt="Rodapé decorativo Hurricanes" />
 
 </div>
+
+### Compartilhamento e lembretes de eventos
+
+Em **Apresentação**, configure a imagem (PNG/JPG/WebP, até 1 MB, ideal 1200 × 630), o título e a descrição de compartilhamento, além da opção de exibir o próximo evento. Campos vazios usam a apresentação, a logo do tema ativo ou a imagem padrão. A página pública fornece metadados Open Graph diretamente no HTML, sem depender de JavaScript; a imagem é servida pelo próprio backend, a partir da versão publicada. Configure `PUBLIC_ORIGIN` com o endereço HTTPS definitivo na hospedagem. Aplicativos podem manter a prévia antiga em cache; não é possível garantir a atualização imediata.
+
+O próximo evento usa a data e o horário de Campo Mourão (`America/Sao_Paulo`) e fica oculto se não houver evento futuro ou se a opção for desativada. O botão **Quero ser lembrado** oferece Google Agenda, Outlook e arquivo `.ics` para outros calendários. Eventos sem horário são de dia inteiro; eventos com horário usam duração inicial de uma hora, ajustável no calendário. O arquivo `.ics` sugere lembrete de um dia antes; o visitante deve confirmar o cadastro e as notificações no calendário escolhido. Não há cadastro de visitantes, envio de notificações pelo site nem sincronização de alterações posteriores. Os links de calendário também aparecem nos eventos da agenda pública.

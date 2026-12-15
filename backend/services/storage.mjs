@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { data } from '../config/env.mjs';
-import { initial, defaultSponsors, defaultSocial } from '../data/initial.mjs';
+import { initial, defaultSponsors, defaultSocial, defaultShare } from '../data/initial.mjs';
 
 await mkdir(data, { recursive: true, mode: 0o700 });
 const dbfile = resolve(data, 'site.json');
@@ -17,6 +17,8 @@ try {
 for (const state of [db.draft, db.published]) {
   state.content.gallery ??= [];
   state.content.events ??= [];
+  state.content.showNextEvent ??= true;
+  state.content.share ??= structuredClone(defaultShare);
   state.content.social ??= structuredClone(defaultSocial);
   for (const photo of state.content.gallery) {
     photo.year ??= '';
