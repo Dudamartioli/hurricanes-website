@@ -42,3 +42,14 @@ Esta versão utiliza um processo Node contínuo e um arquivo JSON gravável. **N
 - `test/`: testes automatizados.
 
 O Node utiliza HTTP nativo, sem Express nesta versão. Não há script SQL porque a persistência atual é JSON.
+
+### Texturas decorativas personalizadas
+
+Em Identidade visual, abra **Gerenciar texturas decorativas**. Cadastre um nome e uma imagem PNG, JPG ou WebP de até 250 KB (PNG transparente recomendado), ajuste o tamanho e a opacidade e escolha **Usar neste tema**. As opções originais continuam disponíveis. É possível cadastrar até oito texturas personalizadas; elas permanecem na biblioteca mesmo quando deixam de ser utilizadas. Salve ou publique como nas outras áreas. O limite geral de 10 MB por requisição continua vigente.
+
+### Biblioteca de texturas
+Em Identidade visual, selecione uma linha da tabela para abrir uma única prévia grande. Os padrões originais (teias e linhas de aviação) e a opção sem textura são somente leitura. Use Nova textura, preencha nome e imagem, ajuste tamanho e opacidade e confirme o cadastro. A textura fica na biblioteca mesmo quando não é utilizada; não há exclusão. Salve o rascunho para persistir as alterações e publique quando desejar.
+
+### Descartar rascunho
+
+Na administração, clique em **Descartar rascunho** e confirme para restaurar os conteúdos e temas publicados, sem modificar o site público. Novas texturas já salvas na biblioteca são preservadas; edições de texturas publicadas são revertidas. Alterações locais não salvas são descartadas.

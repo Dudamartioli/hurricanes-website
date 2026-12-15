@@ -1,2 +1,3 @@
-import {renderSite} from './shared.js';
-const root=document.getElementById('site');try{const r=await fetch('/api/site');if(!r.ok)throw Error();renderSite(root,await r.json())}catch{root.textContent='Não foi possível carregar o site. Atualize a página.'}
+import {renderSite,el} from './shared.js';
+const root=document.getElementById('site');const draft=location.pathname==='/admin/preview';
+try{const r=await fetch(draft?'/api/admin/draft':'/api/site');if(draft&&r.status===401){location.replace('/admin');}else{if(!r.ok)throw Error();renderSite(root,await r.json());if(draft||new URLSearchParams(location.search).has('admin')){const session=await fetch('/api/session');if(session.ok&&(await session.json()).authenticated){const bar=el('div','admin-view-bar');bar.append(el('span','',draft?'Rascunho • Não publicado':'Site publicado'));const a=el('a','','← Voltar à administração');a.href='/admin';bar.append(a);document.body.prepend(bar)}}}}catch{root.textContent='Não foi possível carregar o site. Atualize a página.'}

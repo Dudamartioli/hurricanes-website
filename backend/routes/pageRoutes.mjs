@@ -6,6 +6,7 @@ const files = {
   '/': 'index.html',
   '/admin': 'admin.html',
   '/admin/': 'admin.html',
+  '/admin/preview': 'index.html',
   '/css/styles.css': 'css/styles.css',
   '/scripts/site.js': 'scripts/site.js',
   '/scripts/admin.js': 'scripts/admin.js',

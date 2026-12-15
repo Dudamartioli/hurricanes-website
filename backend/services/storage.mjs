@@ -15,6 +15,8 @@ try {
 }
 // Preserve existing buttons in old saved drafts and published pages.
 for (const state of [db.draft, db.published]) {
+  state.content.gallery ??= [];
+  state.textures ??= [];
   for (const section of state.content.sections) {
     if (!Array.isArray(section.buttons)) {
       section.buttons = section.button || section.url
@@ -31,10 +33,31 @@ export const getPublished = () => db.published;
 
 export function saveDraft(draft, publish = false) {
   const job = queue.then(async () => {
+    if ((db.draft.textures ?? []).some(old => !(draft.textures ?? []).some(t => t.id === old.id && (!old.image || t.image)))) {
+      throw Object.assign(new Error('As texturas cadastradas devem permanecer na biblioteca.'), {status:409});
+    }
     const next = { draft, published: publish ? structuredClone(draft) : db.published };
     await writeFile(dbfile + '.tmp', JSON.stringify(next), { mode: 0o600 });
     await rename(dbfile + '.tmp', dbfile);
     db = next;
+  });
+  queue = job.catch(() => {});
+  return job;
+}
+
+// Restore the published state while retaining newly saved library entries.
+export function discardDraft() {
+  const job = queue.then(async () => {
+    const draft = structuredClone(db.published);
+    const known = new Set(draft.textures.map(t => t.id));
+    for (const texture of db.draft.textures) {
+      if (!known.has(texture.id)) draft.textures.push(structuredClone(texture));
+    }
+    const next = { draft, published: db.published };
+    await writeFile(dbfile + '.tmp', JSON.stringify(next), { mode: 0o600 });
+    await rename(dbfile + '.tmp', dbfile);
+    db = next;
+    return structuredClone(draft);
   });
   queue = job.catch(() => {});
   return job;

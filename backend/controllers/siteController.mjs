@@ -1,10 +1,11 @@
-import { getPublished, getDraft, saveDraft } from '../services/storage.mjs';
+import { getPublished, getDraft, saveDraft, discardDraft } from '../services/storage.mjs';
 import { valid } from '../utils/validation.mjs';
 import { json, body } from '../utils/http.mjs';
 
 export function publicSite(req,res) {
-  const {content,themes,activeTheme} = getPublished();
-  json(res,200,{content,themes:themes.filter(t => t.id === activeTheme),activeTheme});
+  const {content,themes,activeTheme,textures=[]} = getPublished();
+  const active=themes.find(t=>t.id===activeTheme);
+  json(res,200,{content,themes:themes.filter(t => t.id === activeTheme),activeTheme,textures:textures.filter(t=>t.id===active?.effect)});
 }
 export function draftSite(req,res) {
   json(res,200,getDraft());
@@ -17,3 +18,7 @@ async function update(req,res,publish) {
 }
 export const saveSite = (req,res) => update(req,res,false);
 export const publishSite = (req,res) => update(req,res,true);
+
+export async function discardSite(req,res) {
+  json(res,200,await discardDraft());
+}
