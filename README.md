@@ -21,9 +21,11 @@ Uma identidade que evolui. Uma história que permanece.
 
 ## 🌪️ Sobre o projeto
 
-O **Hurricanes** nasceu da necessidade de substituir a página de links da bio do Instagram da turma por um website próprio. A aplicação centraliza campanhas, eventos, patrocinadores e registros da trajetória acadêmica de **2025 a 2028**.
+O **Hurricanes** é o website da turma do Curso Técnico Integrado em Informática da UTFPR — Campus Campo Mourão. Criado para substituir a página de links da bio do Instagram, reúne campanhas, eventos, patrocinadores e memórias da trajetória da turma entre **2025 e 2028**.
 
-Seu principal diferencial é a autonomia administrativa: conteúdo e identidade visual podem ser atualizados diretamente pelo painel, sem alterar o código-fonte, acompanhando a evolução da turma ao longo dos anos.
+A proposta é permitir que a turma atualize o conteúdo e a identidade visual ao longo dos anos, sem precisar alterar o código-fonte.
+
+---
 
 ## ✨ Funcionalidades
 
@@ -31,76 +33,165 @@ Seu principal diferencial é a autonomia administrativa: conteúdo e identidade 
 <tr>
 <td width="50%" valign="top">
 
-### 🌐 Site público
+### 🌐 Experiência do visitante
 
-- Interface responsiva e temática.
-- Galeria de memórias organizada por ano e categoria.
-- Agenda com destaque do próximo evento e integração com calendários pessoais.
-- Divulgação de campanhas e patrocinadores.
-- Links de redes sociais e prévia de compartilhamento personalizada.
+- Página responsiva com identidade temática.
+- Galeria de fotos por ano e categoria.
+- Agenda e integração com calendários pessoais.
+- Campanhas, patrocinadores e redes sociais.
 
 </td>
 <td width="50%" valign="top">
 
-### ⚙️ Painel administrativo
+### ⚙️ Área administrativa
 
-- Acesso exclusivo por autenticação.
-- Personalização de temas, cores, fontes, logos e texturas.
-- Gerenciamento de seções, links, fotos, eventos e patrocinadores.
-- Controle de visibilidade e ordenação do conteúdo.
-- Prévia, rascunho, publicação e descarte de alterações.
+- Personalização de temas, cores e texturas.
+- Gerenciamento de conteúdos, fotos e eventos.
+- Controle de visibilidade e ordenação.
+- Rascunho, prévia, publicação e descarte.
 
 </td>
 </tr>
 </table>
 
+---
+
+<!-- GALERIA DO PROJETO
+Crie a pasta screenshots/ na raiz do repositório e salve as capturas com os nomes indicados abaixo.
+Remova a abertura e o fechamento deste comentário, além destas linhas de instruções, para exibir a galeria.
+Caso não tenha alguma captura, remova o bloco correspondente antes de exibir a seção.
+Use somente imagens autorizadas e sem dados privados.
+
+<h2 align="center">📸 Galeria do projeto</h2>
+<p align="center">Conheça as principais interfaces da aplicação.</p>
+
+<h3 align="center">01 • Página inicial</h3>
+<p align="center">Identidade visual temática e destaque do próximo evento.</p>
+<p align="center"><img src="screenshots/pagina-inicial.png" alt="Página inicial da Hurricanes" width="850"></p>
+
+<br>
+
+<h3 align="center">02 • Galeria de memórias</h3>
+<p align="center">Registros da turma organizados por ano e categoria.</p>
+<p align="center"><img src="screenshots/galeria.png" alt="Galeria de memórias" width="850"></p>
+
+<br>
+
+<h3 align="center">03 • Agenda de eventos</h3>
+<p align="center">Calendário interativo e integração com agendas pessoais.</p>
+<p align="center"><img src="screenshots/agenda.png" alt="Agenda de eventos" width="850"></p>
+
+<br>
+
+<h3 align="center">04 • Painel administrativo</h3>
+<p align="center">Gerenciamento centralizado do conteúdo, com identidade visual própria.</p>
+<p align="center"><img src="screenshots/painel-admin.png" alt="Painel administrativo" width="850"></p>
+
+<br>
+
+<h3 align="center">05 • Personalização da identidade visual</h3>
+<p align="center">Edição de temas, cores, tipografia, logotipo e texturas.</p>
+<p align="center"><img src="screenshots/identidade-visual.png" alt="Editor de identidade visual" width="850"></p>
+
+<br>
+
+<h3 align="center">06 • Prévia e publicação</h3>
+<p align="center">Revisão das alterações antes de disponibilizá-las aos visitantes.</p>
+<p align="center"><img src="screenshots/publicacao.png" alt="Prévia e publicação do conteúdo" width="850"></p>
+
+-->
+
 ## 💎 Diferenciais
 
-| Recurso | Aplicação no projeto |
-|---|---|
-| 🎨 **Identidade visual dinâmica** | Temas personalizáveis, com preservação das configurações de diferentes anos. |
-| 📝 **Publicação controlada** | Alterações podem ser revisadas em rascunho antes de aparecerem no site público. |
-| 📸 **Gerenciamento de imagens** | Compressão, filtros, paginação, carregamento sob demanda e ajuste de enquadramento. |
-| 🔐 **Segurança administrativa** | Sessões, cookies protegidos, validação de origem e limitação de tentativas de login. |
-| ☁️ **Persistência em nuvem** | Dados e mídias armazenados no Supabase, com backup verificável. |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🎨 Identidade que evolui
+Temas personalizáveis que preservam a aparência de cada edição.
+
+</td>
+<td width="50%" valign="top">
+
+### 📝 Publicação controlada
+Alterações revisadas em rascunho antes de chegarem aos visitantes.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 📸 Imagens otimizadas
+Compressão, filtros, paginação e ajuste de enquadramento.
+
+</td>
+<td valign="top">
+
+### 🔐 Administração protegida
+Sessões, cookies protegidos, validação de origem e limitação de tentativas de login.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 📅 Agenda integrada
+Próximos eventos e exportação para Google Agenda, Outlook e `.ics`.
+
+</td>
+<td valign="top">
+
+### ☁️ Persistência na nuvem
+Dados e mídias no Supabase, com backup verificável.
+
+</td>
+</tr>
+</table>
+
+---
 
 ## 🛠️ Arquitetura
 
-O projeto separa interface, rotas, controllers, serviços e middlewares, com hospedagem na Vercel e persistência de dados no Supabase.
+Backend modular em Node.js, com responsabilidades separadas entre rotas, controllers, serviços e middlewares. Hospedado na Vercel com persistência no Supabase.
 
 ```mermaid
 flowchart LR
-    A[Site público e painel] --> B[API Node.js na Vercel]
-    B --> C[Routes e Controllers]
-    C --> D[Services]
-    D --> E[(Supabase PostgreSQL)]
-    D --> F[(Supabase Storage)]
+    A[Site público e administração] --> B[Node.js / Vercel]
+    B --> C[(Supabase PostgreSQL)]
+    B --> D[(Supabase Storage)]
     classDef red fill:#780D20,stroke:#C82035,color:#FFFFFF;
     classDef light fill:#F8D7DA,stroke:#C82035,color:#150507;
-    class B,C,D red;
-    class A,E,F light;
+    class B red;
+    class A,C,D light;
 ```
 
-## 🚀 Como executar localmente
+---
 
-**Pré-requisito:** Node.js 20.6+ e npm (recomenda-se Node.js 22 ou superior).
+## 🚀 Executar o projeto
 
-### 1. Baixe o projeto
+<details>
+<summary><strong>💻 Como executar localmente — clique para expandir</strong></summary>
+
+<br>
+
+**Pré-requisitos:** Node.js 20.6+ (recomenda-se 22 ou superior), npm e Git.
+
+### 1. Clone o repositório
 
 ```powershell
 git clone https://github.com/Dudamartioli/hurricanes-website.git
 cd hurricanes-website
 ```
 
-### 2. Configure o arquivo `.env`
+### 2. Configure o `.env`
 
-Na raiz do projeto, copie o arquivo de exemplo (Windows / PowerShell):
+Na raiz do projeto, copie o modelo (Windows / PowerShell):
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Abra o `.env` e configure:
+Edite o `.env` com os valores do seu ambiente local:
 
 ```env
 ADMIN_EMAIL=admin@example.com
@@ -109,26 +200,7 @@ PORT=3000
 STORAGE_MODE=local
 ```
 
-Substitua o e-mail e a senha pelas suas credenciais locais. A senha precisa ter pelo menos 12 caracteres. O modo `local` cria os dados na pasta `data/`, sem precisar acessar o banco de produção.
-
-<details>
-<summary><strong>☁️ Configuração opcional com Supabase</strong></summary>
-
-Para utilizar um projeto Supabase já configurado, substitua `STORAGE_MODE=local` e preencha as variáveis abaixo:
-
-```env
-STORAGE_MODE=supabase
-SUPABASE_URL=https://seu-projeto.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=sua_chave_secreta
-SUPABASE_BUCKET=hurricanes-media
-SUPABASE_STATE_ID=site-vercel-test
-```
-
-Mantenha também as credenciais administrativas e a porta definidas anteriormente. O identificador deve corresponder a um estado de dados existente, separado da produção para desenvolvimento. Para executar localmente, não habilite `HURRICANES_SERVERLESS` nem `NODE_ENV=production`; deixe `PUBLIC_ORIGIN` ausente ou configure `http://localhost:3000`.
-
-</details>
-
-> **Importante:** nunca envie o `.env`, a pasta `data/`, backups ou credenciais reais ao GitHub. Utilize o `.env.example` como modelo.
+Escolha um e-mail para o login administrativo e uma senha exclusiva de pelo menos 12 caracteres, diferente do valor de exemplo. A opção `local` cria os dados na pasta `data/`, sem acessar o ambiente oficial.
 
 ### 3. Inicie o servidor
 
@@ -140,18 +212,46 @@ npm start
 
 | Interface | Endereço |
 |---|---|
-| 🌐 Site público | [http://localhost:3000](http://localhost:3000) |
-| ⚙️ Painel administrativo | [http://localhost:3000/admin](http://localhost:3000/admin) |
+| Site público | [http://localhost:3000](http://localhost:3000) |
+| Administração | [http://localhost:3000/admin](http://localhost:3000/admin) |
 
-Entre no painel com o e-mail e a senha definidos no `.env`. Para encerrar o servidor, pressione `Ctrl+C` no terminal.
+Use as credenciais do `.env` para entrar. Para desligar o servidor, pressione `Ctrl+C` no terminal. Não é necessário abrir o Live Server.
 
-## 💾 Backup
+> Nunca publique o `.env`, credenciais reais, a pasta `data/` ou `backups/`.
+
+</details>
+
+<details>
+<summary><strong>☁️ Configuração opcional do Supabase</strong></summary>
+
+<br>
+
+Para utilizar um projeto Supabase já configurado, mantenha as credenciais administrativas e a porta e substitua o modo de armazenamento:
+
+```env
+STORAGE_MODE=supabase
+SUPABASE_URL=https://seu-projeto.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=sua_chave_secreta
+SUPABASE_BUCKET=hurricanes-media
+SUPABASE_STATE_ID=site-vercel-test
+```
+
+Use um estado existente no banco de desenvolvimento, separado da produção. Consulte [docs/vercel.md](docs/vercel.md) e [docs/vercel-setup.sql](docs/vercel-setup.sql) para detalhes da infraestrutura. No ambiente local, não habilite `HURRICANES_SERVERLESS` nem `NODE_ENV=production`; deixe `PUBLIC_ORIGIN` ausente ou use `http://localhost:3000`.
+
+</details>
+
+<details>
+<summary><strong>💾 Backup dos dados e imagens</strong></summary>
+
+<br>
 
 ```powershell
 npm run backup
 ```
 
-O comando gera uma cópia dos dados e mídias do ambiente configurado no `.env`, com verificação de integridade. Guarde o backup em um local privado.
+Cria uma cópia dos dados e mídias do ambiente definido no `.env`. Para o backup oficial, confira `STORAGE_MODE=supabase` e `SUPABASE_STATE_ID=site` antes de executar. Guarde o resultado em local privado.
+
+</details>
 
 ---
 
