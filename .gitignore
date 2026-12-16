@@ -3,3 +3,6 @@ data/
 backups/
 npm/
 node_modules/
+.vercel/
+.env.*
+!.env.example

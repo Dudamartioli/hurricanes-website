@@ -1,6 +1,6 @@
 import {renderAgenda, eventCategories, initialAgendaDate, sortedEvents, formatEventDate} from './agenda.js';
 import {el,galleryYears,galleryDays,galleryDayName,galleryCategory,filterGallery,galleryPhotoFrame,galleryFraming,applyPhotoFraming,galleryPhotoWidth} from './shared.js';
-const $=id=>document.getElementById(id);let d, current=null, savedSnapshot="";
+const $=id=>document.getElementById(id);let d, current=null, savedSnapshot="", assetUploads=false;
 async function api(path,body){const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error||'Não foi possível continuar.');return data}
 function status(msg){$('status').textContent=msg}
 // Confirmações importantes usam o mesmo visual do painel; mensagens de status continuam discretas.
@@ -28,7 +28,7 @@ function btn(parent,text,fn,cls=''){const b=el('button',cls,text);b.type='button
 function card(title){const n=el('section','editor-card');n.append(el('h2','',title));$('editor').append(n);return n}
 function uploadField(parent,label,max,onLoad){
  const l=el('label','upload-field',label),i=el('input','upload-input');i.type='file';i.accept='image/png,image/jpeg,image/webp';l.append(i,el('span','upload-hint',`PNG, JPG ou WebP • até ${max>=1000000?'1 MB':max/1000+' KB'}`));parent.append(l);
- i.onchange=()=>{const f=i.files[0];if(!f)return;if(f.size>max||!['image/png','image/jpeg','image/webp'].includes(f.type)){i.value='';return status('Escolha uma imagem válida dentro do limite indicado.')}i.disabled=true;const r=new FileReader();r.onload=()=>{i.disabled=false;onLoad(r.result)};r.onerror=()=>{i.disabled=false;status('Não foi possível ler a imagem.')};r.readAsDataURL(f)};return i;
+ i.onchange=()=>{const f=i.files[0];if(!f)return;if(f.size>max||!['image/png','image/jpeg','image/webp'].includes(f.type)){i.value='';return status('Escolha uma imagem válida dentro do limite indicado.')}i.disabled=true;const r=new FileReader();r.onload=async()=>{try{const image=assetUploads?(await api('/api/admin/assets/upload',{image:r.result})).image:r.result;onLoad(image)}catch(e){status(e.message)}finally{i.disabled=false;i.value=''}};r.onerror=()=>{i.disabled=false;status('Não foi possível ler a imagem.')};r.readAsDataURL(f)};return i;
 }
 // Compress only gallery uploads; other upload fields retain their own limits.
 function galleryUploadField(parent,label,onLoad){
@@ -345,4 +345,4 @@ $('back').onclick=async()=>{if(newTexture&&!await confirmAction('Descartar cadas
 $('view-site').onclick=async e=>{if(!d)return;e.preventDefault();if(newTexture)return status('Conclua ou cancele o cadastro da textura antes de ver o site.');try{if(JSON.stringify(d)!==savedSnapshot){await api('/api/admin/save',d);savedSnapshot=JSON.stringify(d)}location.href='/?admin=1'}catch(e){status(e.message)}};
 $('view-draft').onclick=async e=>{e.preventDefault();if(!d)return;if(newTexture)return status('Conclua ou cancele o cadastro da textura antes de ver o rascunho.');try{await api('/api/admin/save',d);savedSnapshot=JSON.stringify(d);location.href='/admin/preview'}catch(e){status(e.message)}};
 window.addEventListener('beforeunload',e=>{if(d&&(newTexture||JSON.stringify(d)!==savedSnapshot)){e.preventDefault();e.returnValue=''}});
-try{const s=await api('/api/session');if(s.authenticated)await open();else $('login').hidden=false}catch(e){status(e.message);$('login').hidden=false}
+try{const s=await api('/api/session');assetUploads=!!s.assetUploads;if(s.authenticated)await open();else $('login').hidden=false}catch(e){status(e.message);$('login').hidden=false}

@@ -10,7 +10,7 @@ if(!cloud)await mkdir(dir,{recursive:true,mode:0o700});
 export const mediaPattern=/^\/media\/gallery\/([a-f0-9]{64})\.(png|jpeg|webp)$/;
 const inline=/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/;
 const error=(message,status=400)=>Object.assign(new Error(message),{status});
-function matchesType(b,t){return t==='png'?b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):t==='jpeg'?b[0]===255&&b[1]===216&&b[2]===255:b.length>=12&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP';}
+export function matchesType(b,t){return t==='png'?b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):t==='jpeg'?b[0]===255&&b[1]===216&&b[2]===255:b.length>=12&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP';}
 export async function storeGalleryImage(value){
  const m=typeof value==='string'&&inline.exec(value);
  if(!m||value.length>1_400_000)throw error('Imagem inválida ou acima de 1 MB.');

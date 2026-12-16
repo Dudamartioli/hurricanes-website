@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "functions": {"api/handler.mjs": {"includeFiles": "frontend/**", "maxDuration": 60}},
+  "routes": [{"src": "/(.*)", "dest": "/api/handler?__hur_path=/$1"}]
+}

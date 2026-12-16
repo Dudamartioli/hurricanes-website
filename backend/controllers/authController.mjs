@@ -1,8 +1,9 @@
+import {serverless} from '../config/env.mjs';
 import { session, login, logout } from '../services/auth.mjs';
 import { json, body } from '../utils/http.mjs';
 
-export function checkSession(req,res) {
-  json(res,200,{authenticated:!!session(req)});
+export async function checkSession(req,res) {
+  json(res,200,{authenticated:!!await session(req),...(serverless?{assetUploads:true}:{})});
 }
 export async function loginAdmin(req,res) {
   const status = await login(req,res,await body(req,8192));
@@ -10,7 +11,7 @@ export async function loginAdmin(req,res) {
   if (status === 401) return json(res,401,{error:'E-mail ou senha incorretos.'});
   json(res,200,{ok:true});
 }
-export function logoutAdmin(req,res) {
-  logout(req,res);
+export async function logoutAdmin(req,res) {
+  await logout(req,res);
   json(res,200,{ok:true});
 }

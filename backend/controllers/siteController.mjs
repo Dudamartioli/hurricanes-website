@@ -1,3 +1,5 @@
+import {serverless} from '../config/env.mjs';
+import {uploadAsset} from '../services/assets.mjs';
 import {storeGalleryImage} from '../services/galleryMedia.mjs';
 import { getPublished, getDraft, saveDraft, discardDraft } from '../services/storage.mjs';
 import { valid } from '../utils/validation.mjs';
@@ -25,3 +27,5 @@ export async function discardSite(req,res) {
 }
 
 export async function uploadGallery(req,res){const payload=await body(req,1_500_000);json(res,201,{image:await storeGalleryImage(payload?.image)});}
+
+export async function uploadSiteAsset(req,res){if(!serverless)return json(res,404,{error:"Não encontrado."});const payload=await body(req,1_500_000);json(res,201,{image:await uploadAsset(payload?.image)});}

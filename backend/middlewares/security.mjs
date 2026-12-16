@@ -18,8 +18,8 @@ export function verifyOrigin(req, res) {
   json(res,403,{error:'Origem não autorizada.'});
   return false;
 }
-export function requireAdmin(req,res) {
-  if (session(req)) return true;
+export async function requireAdmin(req,res) {
+  if (await session(req)) return true;
   json(res,401,{error:'Faça login para continuar.'});
   return false;
 }
