@@ -1,13 +1,17 @@
-import { externalizeGallery } from './galleryMedia.mjs';
+import { externalizeGallery, cloud } from './galleryMedia.mjs';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { data } from '../config/env.mjs';
 import { initial, defaultSponsors, defaultSocial, defaultShare } from '../data/initial.mjs';
 
-await mkdir(data, { recursive: true, mode: 0o700 });
+if(!cloud)await mkdir(data, { recursive: true, mode: 0o700 });
 const dbfile = resolve(data, 'site.json');
 let db;
-try {
+if(cloud){
+  await cloud.checkBucket();
+  db=await cloud.readState();
+  if(!db)throw new Error('Nenhum estado na nuvem. Execute npm run migrate:supabase antes de iniciar.');
+} else try {
   db = JSON.parse(await readFile(dbfile, 'utf8'));
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
@@ -39,12 +43,17 @@ for (const state of [db.draft, db.published]) {
 }
 // Migrate old inline images before replacing the original JSON. The backup
 // is created outside the public frontend; the original remains intact on failure.
-if ([db.draft,db.published].some(s=>s.content.gallery.some(p=>p.image.startsWith('data:')))) {
+if (!cloud && [db.draft,db.published].some(s=>s.content.gallery.some(p=>p.image.startsWith('data:')))) {
   const original = await readFile(dbfile);
   await writeFile(dbfile+'.pre-gallery-migration.bak',original,{mode:0o600,flag:'wx'}).catch(e=>{if(e.code!=='EEXIST')throw e;});
   for(const state of [db.draft,db.published]) await externalizeGallery(state);
   await writeFile(dbfile+'.tmp',JSON.stringify(db),{mode:0o600});
   await rename(dbfile+'.tmp',dbfile);
+}
+async function persist(next){
+  if(cloud) return cloud.writeState(next);
+  await writeFile(dbfile + '.tmp', JSON.stringify(next), { mode: 0o600 });
+  await rename(dbfile + '.tmp', dbfile);
 }
 let queue = Promise.resolve();
 export const getDraft = () => db.draft;
@@ -59,8 +68,7 @@ export function saveDraft(draft, publish = false) {
     }
     await externalizeGallery(draft);
     const next = { draft, published: publish ? structuredClone(draft) : db.published };
-    await writeFile(dbfile + '.tmp', JSON.stringify(next), { mode: 0o600 });
-    await rename(dbfile + '.tmp', dbfile);
+    await persist(next);
     db = next;
   });
   queue = job.catch(() => {});
@@ -76,8 +84,7 @@ export function discardDraft() {
       if (!known.has(texture.id)) draft.textures.push(structuredClone(texture));
     }
     const next = { draft, published: db.published };
-    await writeFile(dbfile + '.tmp', JSON.stringify(next), { mode: 0o600 });
-    await rename(dbfile + '.tmp', dbfile);
+    await persist(next);
     db = next;
     return structuredClone(draft);
   });

@@ -1,6 +1,5 @@
 .env
-.env.*
-!.env.example
-/data/
-/backups/
+data/
+backups/
+npm/
 node_modules/
