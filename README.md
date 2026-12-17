@@ -56,50 +56,52 @@ A proposta é permitir que a turma atualize o conteúdo e a identidade visual ao
 
 ---
 
-<!-- GALERIA DO PROJETO
-Crie a pasta screenshots/ na raiz do repositório e salve as capturas com os nomes indicados abaixo.
-Remova a abertura e o fechamento deste comentário, além destas linhas de instruções, para exibir a galeria.
-Caso não tenha alguma captura, remova o bloco correspondente antes de exibir a seção.
-Use somente imagens autorizadas e sem dados privados.
-
 <h2 align="center">📸 Galeria do projeto</h2>
-<p align="center">Conheça as principais interfaces da aplicação.</p>
+<p align="center">Conheça as principais telas do <strong>Hurricanes</strong>.</p>
 
-<h3 align="center">01 • Página inicial</h3>
-<p align="center">Identidade visual temática e destaque do próximo evento.</p>
-<p align="center"><img src="screenshots/pagina-inicial.png" alt="Página inicial da Hurricanes" width="850"></p>
+<h3 align="center">🌐 Experiência do visitante</h3>
 
-<br>
-
-<h3 align="center">02 • Galeria de memórias</h3>
-<p align="center">Registros da turma organizados por ano e categoria.</p>
-<p align="center"><img src="screenshots/galeria.png" alt="Galeria de memórias" width="850"></p>
+<h4 align="center">01 • Página inicial</h4>
+<p align="center">Apresentação da turma, identidade visual temática e destaque do próximo evento.</p>
+<p align="center"><img src="screenshots/pagina-inicial.png" alt="Página inicial — Hurricanes" width="850"></p>
 
 <br>
 
-<h3 align="center">03 • Agenda de eventos</h3>
-<p align="center">Calendário interativo e integração com agendas pessoais.</p>
-<p align="center"><img src="screenshots/agenda.png" alt="Agenda de eventos" width="850"></p>
+<h4 align="center">02 • Galeria de memórias</h4>
+<p align="center">Registros da trajetória da turma, organizados por ano e categoria.</p>
+<p align="center"><img src="screenshots/galeria.png" alt="Galeria de memórias — Hurricanes" width="850"></p>
 
 <br>
 
-<h3 align="center">04 • Painel administrativo</h3>
-<p align="center">Gerenciamento centralizado do conteúdo, com identidade visual própria.</p>
-<p align="center"><img src="screenshots/painel-admin.png" alt="Painel administrativo" width="850"></p>
+<h4 align="center">03 • Agenda de eventos</h4>
+<p align="center">Calendário interativo com os compromissos da turma e integração com agendas pessoais.</p>
+<p align="center"><img src="screenshots/agenda.png" alt="Agenda de eventos — Hurricanes" width="850"></p>
 
 <br>
 
-<h3 align="center">05 • Personalização da identidade visual</h3>
-<p align="center">Edição de temas, cores, tipografia, logotipo e texturas.</p>
-<p align="center"><img src="screenshots/identidade-visual.png" alt="Editor de identidade visual" width="850"></p>
+<h4 align="center">04 • Patrocinadores</h4>
+<p align="center">Espaço dedicado à divulgação dos apoiadores e ao contato para novas parcerias.</p>
+<p align="center"><img src="screenshots/patrocinadores.png" alt="Patrocinadores — Hurricanes" width="850"></p>
 
 <br>
 
-<h3 align="center">06 • Prévia e publicação</h3>
-<p align="center">Revisão das alterações antes de disponibilizá-las aos visitantes.</p>
-<p align="center"><img src="screenshots/publicacao.png" alt="Prévia e publicação do conteúdo" width="850"></p>
+---
 
--->
+<h3 align="center">⚙️ Experiência administrativa</h3>
+
+<h4 align="center">05 • Painel administrativo</h4>
+<p align="center">Gerenciamento centralizado do conteúdo e da identidade visual do site.</p>
+<p align="center"><img src="screenshots/painel-admin.png" alt="Painel administrativo — Hurricanes" width="850"></p>
+
+<br>
+
+<h4 align="center">06 • Gerenciamento da agenda</h4>
+<p align="center">Cadastro, edição e organização dos eventos exibidos no calendário público.</p>
+<p align="center"><img src="screenshots/agenda-admin.png" alt="Gerenciamento da agenda — Hurricanes" width="850"></p>
+
+<br>
+
+---
 
 ## 💎 Diferenciais
 
@@ -215,7 +217,9 @@ npm start
 | Site público | [http://localhost:3000](http://localhost:3000) |
 | Administração | [http://localhost:3000/admin](http://localhost:3000/admin) |
 
-Use as credenciais do `.env` para entrar. Para desligar o servidor, pressione `Ctrl+C` no terminal. Não é necessário abrir o Live Server.
+Para acessar a administração, acrescente `/admin` ao endereço do site. No ambiente local, utilize as credenciais definidas no `.env`. Na versão publicada, o endereço é [https://hurricanes-utfpr.vercel.app/admin](https://hurricanes-utfpr.vercel.app/admin), com acesso restrito à conta administrativa configurada na hospedagem.
+
+Para desligar o servidor local, pressione `Ctrl+C` no terminal. Não é necessário abrir o Live Server.
 
 > Nunca publique o `.env`, credenciais reais, a pasta `data/` ou `backups/`.
 
